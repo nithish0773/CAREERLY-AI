@@ -1,0 +1,232 @@
+import { useEffect, useRef, useState } from 'react';
+import { Camera, CameraOff, Info, Mic, Send, ShieldCheck, Square } from 'lucide-react';
+import { Card } from '../../components/ui/Card';
+import { Badge } from '../../components/ui/Badge';
+import { Button } from '../../components/ui/Button';
+import { useAuth } from '../../hooks/useAuth';
+import { useToast } from '../../context/ToastContext';
+import { invokeCareerAi } from '../../utils/careerAiClient';
+import type { InterviewQuestionRow, MockInterviewRow } from '../../types/database';
+
+export function LiveCameraInterviewPage() {
+  const { profile } = useAuth();
+  const { showToast } = useToast();
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [cameraError, setCameraError] = useState('');
+  const [interview, setInterview] = useState<MockInterviewRow | null>(null);
+  const [questions, setQuestions] = useState<InterviewQuestionRow[]>([]);
+  const [qIndex, setQIndex] = useState(0);
+  const [responseNotes, setResponseNotes] = useState('');
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const stopMediaTracks = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => stopMediaTracks();
+  }, []);
+
+  const handleApproveAndStart = async () => {
+    setCameraError('');
+    setLoading(true);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      streamRef.current = stream;
+      setConsentGiven(true);
+
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      }, 50);
+
+      const res = await invokeCareerAi<{
+        interview: MockInterviewRow;
+        questions: InterviewQuestionRow[];
+      }>({
+        action: 'start_interview',
+        category: 'behavioral',
+        company: profile?.target_company || 'Google',
+        role: profile?.target_role || 'Software Engineer',
+        isLiveCamera: true,
+      });
+      setInterview(res.interview);
+      setQuestions(res.questions ?? []);
+      setQIndex(0);
+    } catch (err) {
+      stopMediaTracks();
+      setConsentGiven(false);
+      setCameraError(
+        err instanceof Error
+          ? err.message
+          : 'Camera/Microphone permission was denied or unavailable.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleStopInterview = () => {
+    stopMediaTracks();
+    setConsentGiven(false);
+    showToast('Camera and microphone stopped.');
+  };
+
+  const handleEvaluate = async () => {
+    const q = questions[qIndex];
+    if (!interview || !q || !responseNotes.trim()) return;
+    setLoading(true);
+    try {
+      const res = await invokeCareerAi<{
+        answer: { score: number; suggested_answer?: string; strengths?: string[] };
+      }>({
+        action: 'evaluate_answer',
+        interviewId: interview.id,
+        questionId: q.id,
+        questionText: q.question_text,
+        answerText: responseNotes.trim(),
+        isFinalQuestion: qIndex === questions.length - 1,
+      });
+      setFeedback(
+        `Score: ${res.answer.score}/100 — ${(res.answer.strengths ?? []).join(' ')} Suggested: ${res.answer.suggested_answer ?? ''}`
+      );
+      if (qIndex < questions.length - 1) {
+        setQIndex((i) => i + 1);
+        setResponseNotes('');
+      }
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Evaluation failed.', 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Live Camera AI Interview (Optional)
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Practice on-camera interview delivery with explicit permission and instant stop control.
+          </p>
+        </div>
+
+        {consentGiven && (
+          <Button variant="outline" size="sm" onClick={handleStopInterview}>
+            <Square className="h-3.5 w-3.5 text-rose-400" />
+            Stop Interview Immediately
+          </Button>
+        )}
+      </div>
+
+      {/* Honest Disclaimer */}
+      <div className="flex items-start gap-3 rounded-2xl border border-blue-500/25 bg-blue-500/[0.06] px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+        <Info className="h-4 w-4 text-[#3B82F6] shrink-0 mt-0.5" />
+        <p>
+          Privacy & Fairness Notice: Your camera preview stays local in your browser for self-practice.
+          AI evaluation assesses only the written/transcribed answer content you submit—it never
+          claims to measure emotions, personality, or confidence from facial appearance.
+        </p>
+      </div>
+
+      {!consentGiven ? (
+        <Card glow className="max-w-xl mx-auto p-6 sm:p-8 space-y-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-purple-500/15 text-[#8B5CF6]">
+              <ShieldCheck className="h-6 w-6" />
+            </div>
+            <div>
+              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                Camera & Microphone Consent
+              </h2>
+              <p className="text-xs text-slate-500">Explicit permission required before starting</p>
+            </div>
+          </div>
+
+          <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <li className="flex items-center gap-2">
+              <Camera className="h-4 w-4 text-[#22D3EE]" />
+              Video stream is displayed locally as a mirror preview and is not uploaded.
+            </li>
+            <li className="flex items-center gap-2">
+              <Mic className="h-4 w-4 text-[#8B5CF6]" />
+              Microphone access is requested only while the session is active.
+            </li>
+          </ul>
+
+          {cameraError && (
+            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-400">
+              {cameraError}
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-3">
+            <Button isLoading={loading} onClick={handleApproveAndStart}>
+              Approve Camera & Start
+            </Button>
+            <Button variant="outline" onClick={() => setCameraError('Camera access declined.')}>
+              <CameraOff className="h-4 w-4" />
+              Decline
+            </Button>
+          </div>
+        </Card>
+      ) : (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <Card className="lg:col-span-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold">Local Camera Preview</span>
+              <Badge variant="emerald">Live</Badge>
+            </div>
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              playsInline
+              className="w-full rounded-2xl bg-slate-950 aspect-video object-cover"
+            />
+          </Card>
+
+          <Card className="lg:col-span-7 space-y-4">
+            <Badge variant="cyan">
+              Question {qIndex + 1} of {questions.length}
+            </Badge>
+            <p className="text-base font-medium text-slate-900 dark:text-white">
+              {questions[qIndex]?.question_text}
+            </p>
+            <textarea
+              rows={4}
+              value={responseNotes}
+              onChange={(e) => setResponseNotes(e.target.value)}
+              placeholder="Summarize or paste your spoken answer for AI evaluation..."
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3 text-xs"
+            />
+            <Button isLoading={loading} disabled={!responseNotes.trim()} onClick={handleEvaluate}>
+              <Send className="h-4 w-4" />
+              Evaluate Response
+            </Button>
+
+            {feedback && (
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-300">
+                {feedback}
+              </div>
+            )}
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}
