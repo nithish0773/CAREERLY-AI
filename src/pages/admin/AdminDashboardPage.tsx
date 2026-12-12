@@ -129,15 +129,15 @@ export function AdminDashboardPage() {
   }, [loadData]);
 
   const kpis = [
-    { label: 'Registered Students', value: stats.totalStudents, icon: Users, color: 'text-emerald-400' },
-    { label: 'Recruiters', value: stats.totalRecruiters, icon: Briefcase, color: 'text-blue-400' },
-    { label: 'Administrators', value: stats.totalAdmins, icon: Shield, color: 'text-cyan-400' },
-    { label: 'Active Users', value: stats.activeUsers, icon: UserCheck, color: 'text-emerald-400' },
-    { label: 'Suspended Users', value: stats.suspendedUsers, icon: UserX, color: 'text-rose-400' },
-    { label: 'Resumes Uploaded / Analyzed', value: `${stats.totalResumes} / ${stats.analyzedResumes}`, icon: FileSearch, color: 'text-purple-400' },
-    { label: 'Mock Interviews', value: stats.totalInterviews, icon: MessageSquareCode, color: 'text-amber-400' },
-    { label: 'Verified / Pending Projects', value: `${stats.verifiedProjects} / ${stats.pendingProjects}`, icon: FolderCheck, color: 'text-emerald-400' },
-    { label: 'Career Roadmaps', value: stats.totalRoadmaps, icon: Compass, color: 'text-cyan-400' },
+    { label: 'Registered Students', value: stats.totalStudents, icon: Users, color: 'text-[#4E7A58]' },
+    { label: 'Recruiters', value: stats.totalRecruiters, icon: Briefcase, color: 'text-[#A49B78]' },
+    { label: 'Administrators', value: stats.totalAdmins, icon: Shield, color: 'text-[#3B3028] dark:text-[#EDE5D8]' },
+    { label: 'Active Users', value: stats.activeUsers, icon: UserCheck, color: 'text-[#4E7A58]' },
+    { label: 'Suspended Users', value: stats.suspendedUsers, icon: UserX, color: 'text-[#8F3232]' },
+    { label: 'Resumes Uploaded / Analyzed', value: `${stats.totalResumes} / ${stats.analyzedResumes}`, icon: FileSearch, color: 'text-[#A49B78]' },
+    { label: 'Mock Interviews', value: stats.totalInterviews, icon: MessageSquareCode, color: 'text-[#7A591B]' },
+    { label: 'Verified / Pending Projects', value: `${stats.verifiedProjects} / ${stats.pendingProjects}`, icon: FolderCheck, color: 'text-[#4E7A58]' },
+    { label: 'Career Roadmaps', value: stats.totalRoadmaps, icon: Compass, color: 'text-[#A49B78]' },
   ];
 
   const moduleBreakdown = [
@@ -149,8 +149,8 @@ export function AdminDashboardPage() {
   ];
 
   const projectPie = [
-    { name: 'Verified', value: stats.verifiedProjects, color: '#10B981' },
-    { name: 'Pending', value: stats.pendingProjects, color: '#F59E0B' },
+    { name: 'Verified', value: stats.verifiedProjects, color: '#4E7A58' },
+    { name: 'Pending', value: stats.pendingProjects, color: '#A49B78' },
   ];
 
   const recentRegistrations = profiles.slice(0, 6);
@@ -159,10 +159,10 @@ export function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             Super Admin Overview
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Live platform telemetry queried directly from Supabase PostgreSQL.
           </p>
         </div>
@@ -174,7 +174,7 @@ export function AdminDashboardPage() {
 
       {/* KPIs */}
       {loadError && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-400">
+        <div className="rounded-xl border border-[#8F3232]/25 bg-[#FCECEC] dark:bg-rose-500/10 px-4 py-2.5 text-xs text-[#8F3232] dark:text-rose-300">
           Failed to load admin metrics: {loadError}
         </div>
       )}
@@ -184,12 +184,12 @@ export function AdminDashboardPage() {
           return (
             <Card key={k.label} className="p-5 flex items-center justify-between">
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{k.label}</p>
-                <p className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
+                <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">{k.label}</p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
                   {k.value}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.04]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7F3EC] dark:bg-white/[0.06]">
                 <Icon className={`h-5 w-5 ${k.color}`} />
               </div>
             </Card>
@@ -201,7 +201,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
               User Registration Analytics
             </h2>
             <Badge variant="emerald">Live Data</Badge>
@@ -209,19 +209,19 @@ export function AdminDashboardPage() {
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={regSeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
-                <XAxis dataKey="date" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(164,155,120,0.22)" />
+                <XAxis dataKey="date" stroke="#8A7E70" fontSize={11} tickLine={false} />
+                <YAxis stroke="#8A7E70" fontSize={11} tickLine={false} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#111827',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#3B3028',
+                    border: '1px solid rgba(223,213,197,0.25)',
                     borderRadius: '12px',
-                    color: '#f8fafc',
+                    color: '#EDE5D8',
                     fontSize: '12px',
                   }}
                 />
-                <Area type="monotone" dataKey="users" stroke="#10B981" fill="#10B981" fillOpacity={0.2} />
+                <Area type="monotone" dataKey="users" stroke="#A49B78" fill="#A49B78" fillOpacity={0.24} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -229,27 +229,27 @@ export function AdminDashboardPage() {
 
         <Card className="lg:col-span-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
               Module Activity Statistics
             </h2>
-            <Activity className="h-4 w-4 text-emerald-400" />
+            <Activity className="h-4 w-4 text-[#A49B78]" />
           </div>
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={moduleBreakdown}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
-                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(164,155,120,0.22)" />
+                <XAxis dataKey="name" stroke="#8A7E70" fontSize={11} tickLine={false} />
+                <YAxis stroke="#8A7E70" fontSize={11} tickLine={false} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#111827',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#3B3028',
+                    border: '1px solid rgba(223,213,197,0.25)',
                     borderRadius: '12px',
-                    color: '#f8fafc',
+                    color: '#EDE5D8',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="total" fill="#10B981" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="total" fill="#A49B78" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -259,11 +259,11 @@ export function AdminDashboardPage() {
       {/* Project Verification Pie + Recent Registrations */}
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-4">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-4">
+          <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-4">
             Project Verification Status
           </h2>
           {stats.verifiedProjects + stats.pendingProjects === 0 ? (
-            <div className="h-48 flex items-center justify-center text-xs text-slate-500">
+            <div className="h-48 flex items-center justify-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">
               No project submissions yet.
             </div>
           ) : (
@@ -275,36 +275,44 @@ export function AdminDashboardPage() {
                       <Cell key={e.name} fill={e.color} />
                     ))}
                   </Pie>
-                  <Tooltip />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#3B3028',
+                      border: '1px solid rgba(223,213,197,0.25)',
+                      borderRadius: '12px',
+                      color: '#EDE5D8',
+                      fontSize: '12px',
+                    }}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>
           )}
           <div className="flex justify-center gap-4 text-xs mt-2">
-            <span className="text-emerald-400">Verified: {stats.verifiedProjects}</span>
-            <span className="text-amber-400">Pending: {stats.pendingProjects}</span>
+            <span className="text-[#2E5A38] dark:text-emerald-300">Verified: {stats.verifiedProjects}</span>
+            <span className="text-[#7A591B] dark:text-amber-300">Pending: {stats.pendingProjects}</span>
           </div>
         </Card>
 
         <Card className="lg:col-span-8">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
               Recent Registrations
             </h2>
-            <Clock className="h-4 w-4 text-slate-400" />
+            <Clock className="h-4 w-4 text-[#8A7E70]" />
           </div>
           {recentRegistrations.length === 0 ? (
-            <p className="text-xs text-slate-500">No users registered yet.</p>
+            <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">No users registered yet.</p>
           ) : (
             <div className="space-y-2.5">
               {recentRegistrations.map((u) => (
                 <div
                   key={u.id}
-                  className="flex items-center justify-between rounded-xl border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/70 dark:bg-white/[0.02] px-4 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#DFD5C5] dark:border-white/[0.08] bg-[#F7F3EC]/70 dark:bg-white/[0.02] px-4 py-2.5 text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-slate-900 dark:text-white">{u.full_name}</p>
-                    <p className="text-slate-500">{u.email}</p>
+                    <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8]">{u.full_name}</p>
+                    <p className="text-[#6E6256] dark:text-[#D3C8B8]">{u.email}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={u.role === 'admin' ? 'cyan' : u.role === 'recruiter' ? 'blue' : 'emerald'}>

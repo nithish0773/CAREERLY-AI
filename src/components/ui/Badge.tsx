@@ -7,13 +7,13 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({ className, variant = 'neutral', children, ...props }: BadgeProps) {
   const styles = {
-    purple: 'bg-purple-500/12 text-purple-600 dark:text-purple-300 border-purple-500/25',
-    blue: 'bg-blue-500/12 text-blue-600 dark:text-blue-300 border-blue-500/25',
-    cyan: 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-300 border-cyan-500/25',
-    emerald: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 border-emerald-500/25',
-    amber: 'bg-amber-500/12 text-amber-600 dark:text-amber-300 border-amber-500/25',
-    rose: 'bg-rose-500/12 text-rose-600 dark:text-rose-300 border-rose-500/25',
-    neutral: 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/20',
+    purple: 'bg-[#A49B78]/15 text-[#3B3028] dark:text-[#EDE5D8] border-[#A49B78]/35',
+    blue: 'bg-[#F7F3EC] dark:bg-[#382E27] text-[#3B3028] dark:text-[#EDE5D8] border-[#DFD5C5] dark:border-white/15',
+    cyan: 'bg-[#A49B78]/20 text-[#3B3028] dark:text-[#EDE5D8] border-[#A49B78]/45',
+    emerald: 'bg-[#EAF3EC] dark:bg-emerald-950/40 text-[#2E5A38] dark:text-emerald-300 border-[#B9D8C0] dark:border-emerald-500/30',
+    amber: 'bg-[#FBF4E4] dark:bg-amber-950/40 text-[#7A591B] dark:text-amber-300 border-[#E8D4A6] dark:border-amber-500/30',
+    rose: 'bg-[#FCECEC] dark:bg-rose-950/40 text-[#8F3232] dark:text-rose-300 border-[#EBC1C1] dark:border-rose-500/30',
+    neutral: 'bg-[#F7F3EC] dark:bg-white/5 text-[#6E6256] dark:text-[#D3C8B8] border-[#DFD5C5] dark:border-white/10',
   };
 
   return (

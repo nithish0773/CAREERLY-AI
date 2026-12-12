@@ -99,10 +99,10 @@ export function AdminProjectVerificationPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             Project Verification Queue
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Review student submissions, approve verified skills, or request resubmission.
           </p>
         </div>
@@ -110,7 +110,7 @@ export function AdminProjectVerificationPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-          className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-3.5 py-2 text-xs"
+          className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#FFFFFF] dark:bg-[#2E2620] text-[#3B3028] dark:text-[#EDE5D8] px-3.5 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
         >
           <option value="all">All Submissions</option>
           <option value="pending">Pending</option>
@@ -122,9 +122,9 @@ export function AdminProjectVerificationPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-6 space-y-3">
           {loading ? (
-            <p className="text-xs text-slate-500 py-8 text-center">Loading submissions...</p>
+            <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] py-8 text-center">Loading submissions...</p>
           ) : filtered.length === 0 ? (
-            <p className="text-xs text-slate-500 py-8 text-center">
+            <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] py-8 text-center">
               No project submissions match the current filter.
             </p>
           ) : (
@@ -138,12 +138,12 @@ export function AdminProjectVerificationPage() {
                 }}
                 className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${
                   selected?.id === sub.id
-                    ? 'border-emerald-500 bg-emerald-500/10'
-                    : 'border-slate-200 dark:border-white/10 hover:border-emerald-500/40'
+                    ? 'border-[#A49B78] bg-[#A49B78]/15 dark:bg-[#A49B78]/20'
+                    : 'border-[#DFD5C5] dark:border-white/10 hover:border-[#A49B78]/60'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-mono text-xs text-slate-500">ID: {sub.id.slice(0, 8)}</span>
+                  <span className="font-mono text-xs text-[#6E6256] dark:text-[#D3C8B8]">ID: {sub.id.slice(0, 8)}</span>
                   <Badge
                     variant={
                       sub.status === 'verified'
@@ -156,10 +156,10 @@ export function AdminProjectVerificationPage() {
                     {sub.status}
                   </Badge>
                 </div>
-                <p className="text-xs font-medium text-slate-900 dark:text-white truncate">
+                <p className="text-xs font-medium text-[#3B3028] dark:text-[#EDE5D8] truncate">
                   {sub.github_url}
                 </p>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-[#6E6256] dark:text-[#D3C8B8] mt-1">
                   Submitted {new Date(sub.created_at).toLocaleString()}
                 </p>
               </button>
@@ -169,14 +169,14 @@ export function AdminProjectVerificationPage() {
 
         <Card className="lg:col-span-6">
           {!selected ? (
-            <div className="py-16 text-center text-xs text-slate-500 flex flex-col items-center gap-2">
-              <FolderCheck className="h-8 w-8 text-emerald-400/50" />
+            <div className="py-16 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8] flex flex-col items-center gap-2">
+              <FolderCheck className="h-8 w-8 text-[#A49B78]/60" />
               Select a submission to inspect evidence and record a verification decision.
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
-                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+              <div className="flex items-center justify-between border-b border-[#DFD5C5] dark:border-white/10 pb-3">
+                <h2 className="font-display text-base font-bold text-[#3B3028] dark:text-[#EDE5D8]">
                   Submission Review
                 </h2>
                 <Badge variant="cyan">{selected.status}</Badge>
@@ -186,32 +186,32 @@ export function AdminProjectVerificationPage() {
                 href={selected.github_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A49B78] hover:underline"
               >
                 {selected.github_url}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
 
               <div>
-                <label className="block text-xs font-medium mb-1">Verification Remarks</label>
+                <label className="block text-xs font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Verification Remarks</label>
                 <textarea
                   rows={3}
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
                   placeholder="Enter evaluation remarks or missing requirements..."
-                  className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3 text-xs"
+                  className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] p-3 text-xs focus:border-[#A49B78] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1">
+                <label className="block text-xs font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">
                   Skills to Mark Verified (comma-separated, on approval)
                 </label>
                 <input
                   value={skillsToVerify}
                   onChange={(e) => setSkillsToVerify(e.target.value)}
                   placeholder="e.g. React, TypeScript, PostgreSQL"
-                  className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
                 />
               </div>
 
@@ -220,7 +220,7 @@ export function AdminProjectVerificationPage() {
                   size="sm"
                   isLoading={saving}
                   onClick={() => handleDecision('verified')}
-                  className="from-emerald-600 to-emerald-500"
+                  className="bg-[#4E7A58] hover:bg-[#3F6648] text-white"
                 >
                   <CheckCircle2 className="h-4 w-4" />
                   Approve & Verify
@@ -231,7 +231,7 @@ export function AdminProjectVerificationPage() {
                   isLoading={saving}
                   onClick={() => handleDecision('needs_revision')}
                 >
-                  <RotateCcw className="h-4 w-4 text-amber-400" />
+                  <RotateCcw className="h-4 w-4 text-[#7A591B]" />
                   Request Resubmission
                 </Button>
                 <Button
@@ -240,7 +240,7 @@ export function AdminProjectVerificationPage() {
                   isLoading={saving}
                   onClick={() => handleDecision('needs_revision', 'project.rejected')}
                 >
-                  <XCircle className="h-4 w-4 text-rose-400" />
+                  <XCircle className="h-4 w-4 text-[#8F3232]" />
                   Reject
                 </Button>
               </div>

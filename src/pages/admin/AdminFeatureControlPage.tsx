@@ -50,16 +50,16 @@ export function AdminFeatureControlPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
           Feature Control
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
           Enable, disable, or place application modules into maintenance mode in real time.
         </p>
       </div>
 
       {loading ? (
-        <Card className="py-10 text-center text-xs text-slate-500">Loading feature flags...</Card>
+        <Card className="py-10 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">Loading feature flags...</Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {flags.map((flag) => (
@@ -67,8 +67,8 @@ export function AdminFeatureControlPage() {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-2">
-                    <Sliders className="h-4 w-4 text-emerald-400" />
-                    <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                    <Sliders className="h-4 w-4 text-[#A49B78]" />
+                    <h2 className="font-display text-sm font-bold text-[#3B3028] dark:text-[#EDE5D8]">
                       {flag.label}
                     </h2>
                   </div>
@@ -76,11 +76,11 @@ export function AdminFeatureControlPage() {
                     {flag.maintenance_mode ? 'Maintenance' : flag.enabled ? 'Enabled' : 'Disabled'}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400">{flag.description}</p>
+                <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">{flag.description}</p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-white/10 pt-3 text-xs">
-                <span className="font-mono text-[11px] text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DFD5C5] dark:border-white/10 pt-3 text-xs">
+                <span className="font-mono text-[11px] text-[#8A7E70]">
                   Updated {new Date(flag.updated_at).toLocaleDateString()}
                 </span>
                 <div className="flex items-center gap-3">
@@ -90,8 +90,8 @@ export function AdminFeatureControlPage() {
                     onClick={() => toggleField(flag, 'maintenance_mode')}
                     className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                       flag.maintenance_mode
-                        ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                        : 'border-slate-200 dark:border-white/10 text-slate-500'
+                        ? 'border-[#7A591B]/30 bg-[#FBF4E4] text-[#7A591B] dark:bg-amber-500/15 dark:text-amber-300'
+                        : 'border-[#DFD5C5] dark:border-white/10 text-[#6E6256] dark:text-[#D3C8B8]'
                     }`}
                   >
                     <Wrench className="h-3 w-3" />
@@ -102,7 +102,7 @@ export function AdminFeatureControlPage() {
                     disabled={busyKey === flag.feature_key}
                     onClick={() => toggleField(flag, 'enabled')}
                     className={`rounded-lg px-3 py-1 text-[11px] font-semibold text-white cursor-pointer ${
-                      flag.enabled ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-rose-600 hover:bg-rose-500'
+                      flag.enabled ? 'bg-[#4E7A58] hover:bg-[#3F6648]' : 'bg-[#8F3232] hover:bg-[#762626]'
                     }`}
                   >
                     {flag.enabled ? 'Disable' : 'Enable'}

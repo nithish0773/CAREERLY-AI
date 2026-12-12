@@ -223,10 +223,10 @@ export function AdminUsersPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             {title}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Search, filter, inspect, suspend, restore, and manage registered accounts.
           </p>
         </div>
@@ -258,7 +258,7 @@ export function AdminUsersPage({
       <Card className="p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7E70]" />
             <input
               value={search}
               onChange={(e) => {
@@ -266,7 +266,7 @@ export function AdminUsersPage({
                 setPage(1);
               }}
               placeholder="Search name or email..."
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] pl-9 pr-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] pl-9 pr-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
             />
           </div>
 
@@ -276,7 +276,7 @@ export function AdminUsersPage({
               setRoleFilter(e.target.value as typeof roleFilter);
               setPage(1);
             }}
-            className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2 text-xs"
+            className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
           >
             <option value="all">All Roles</option>
             <option value="student">Students</option>
@@ -290,7 +290,7 @@ export function AdminUsersPage({
               setStatusFilter(e.target.value as typeof statusFilter);
               setPage(1);
             }}
-            className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2 text-xs"
+            className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -306,7 +306,7 @@ export function AdminUsersPage({
               setPage(1);
             }}
             title="Registered after date"
-            className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2 text-xs"
+            className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
           />
         </div>
       </Card>
@@ -314,14 +314,14 @@ export function AdminUsersPage({
       {/* Table */}
       <Card>
         {loading ? (
-          <div className="py-12 text-center text-xs text-slate-500">Loading users...</div>
+          <div className="py-12 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">Loading users...</div>
         ) : paged.length === 0 ? (
-          <div className="py-12 text-center text-xs text-slate-500">No matching users found.</div>
+          <div className="py-12 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">No matching users found.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-white/10 text-slate-500">
+                <tr className="border-b border-[#DFD5C5] dark:border-white/10 text-[#6E6256] dark:text-[#D3C8B8]">
                   <th className="py-3 pr-4">User</th>
                   <th className="py-3 pr-4">Role</th>
                   <th className="py-3 pr-4">Status</th>
@@ -330,21 +330,21 @@ export function AdminUsersPage({
                   <th className="py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.05]">
+              <tbody className="divide-y divide-[#DFD5C5]/60 dark:divide-white/[0.06]">
                 {paged.map((u) => {
                   const st = u.status ?? 'active';
                   return (
                     <tr key={u.id}>
                       <td className="py-3 pr-4">
-                        <p className="font-semibold text-slate-900 dark:text-white">{u.full_name}</p>
-                        <p className="text-slate-500">{u.email}</p>
+                        <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8]">{u.full_name}</p>
+                        <p className="text-[#6E6256] dark:text-[#D3C8B8]">{u.email}</p>
                       </td>
                       <td className="py-3 pr-4">
                         <select
                           value={u.role}
                           disabled={u.id === currentUser?.id}
                           onChange={(e) => handleRoleChange(u, e.target.value as UserRole)}
-                          className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-2 py-1 text-xs disabled:opacity-50"
+                          className="rounded-lg border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-2 py-1 text-xs disabled:opacity-50"
                         >
                           <option value="student">student</option>
                           <option value="recruiter">recruiter</option>
@@ -360,10 +360,10 @@ export function AdminUsersPage({
                           {st}
                         </Badge>
                       </td>
-                      <td className="py-3 pr-4 font-mono text-slate-500">
+                      <td className="py-3 pr-4 font-mono text-[#6E6256] dark:text-[#D3C8B8]">
                         {new Date(u.created_at).toLocaleDateString()}
                       </td>
-                      <td className="py-3 pr-4 font-mono text-slate-500">
+                      <td className="py-3 pr-4 font-mono text-[#6E6256] dark:text-[#D3C8B8]">
                         {u.last_active_at ? new Date(u.last_active_at).toLocaleDateString() : '—'}
                       </td>
                       <td className="py-3 text-right">
@@ -372,9 +372,9 @@ export function AdminUsersPage({
                             type="button"
                             onClick={() => setSelectedUser(u)}
                             title="View profile"
-                            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-[#F7F3EC] dark:hover:bg-white/10 cursor-pointer"
                           >
-                            <Eye className="h-3.5 w-3.5 text-slate-400" />
+                            <Eye className="h-3.5 w-3.5 text-[#6E6256] dark:text-[#D3C8B8]" />
                           </button>
                           <button
                             type="button"
@@ -388,9 +388,9 @@ export function AdminUsersPage({
                               });
                             }}
                             title="Edit profile"
-                            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-[#F7F3EC] dark:hover:bg-white/10 cursor-pointer"
                           >
-                            <Edit3 className="h-3.5 w-3.5 text-blue-400" />
+                            <Edit3 className="h-3.5 w-3.5 text-[#A49B78]" />
                           </button>
                           {st === 'active' ? (
                             <button
@@ -398,18 +398,18 @@ export function AdminUsersPage({
                               disabled={u.id === currentUser?.id}
                               onClick={() => setConfirmState({ open: true, action: 'suspend', target: u })}
                               title="Suspend user"
-                              className="p-1.5 rounded-lg hover:bg-amber-500/10 disabled:opacity-40 cursor-pointer"
+                              className="p-1.5 rounded-lg hover:bg-[#FBF4E4] dark:hover:bg-amber-500/10 disabled:opacity-40 cursor-pointer"
                             >
-                              <Ban className="h-3.5 w-3.5 text-amber-400" />
+                              <Ban className="h-3.5 w-3.5 text-[#7A591B] dark:text-amber-300" />
                             </button>
                           ) : (
                             <button
                               type="button"
                               onClick={() => setConfirmState({ open: true, action: 'restore', target: u })}
                               title="Restore user"
-                              className="p-1.5 rounded-lg hover:bg-emerald-500/10 cursor-pointer"
+                              className="p-1.5 rounded-lg hover:bg-[#EAF3EC] dark:hover:bg-emerald-500/10 cursor-pointer"
                             >
-                              <RotateCcw className="h-3.5 w-3.5 text-emerald-400" />
+                              <RotateCcw className="h-3.5 w-3.5 text-[#2E5A38] dark:text-emerald-300" />
                             </button>
                           )}
                           {st !== 'deleted' && (
@@ -418,9 +418,9 @@ export function AdminUsersPage({
                               disabled={u.id === currentUser?.id}
                               onClick={() => setConfirmState({ open: true, action: 'soft_delete', target: u })}
                               title="Soft delete user"
-                              className="p-1.5 rounded-lg hover:bg-rose-500/10 disabled:opacity-40 cursor-pointer"
+                              className="p-1.5 rounded-lg hover:bg-[#FCECEC] dark:hover:bg-rose-500/10 disabled:opacity-40 cursor-pointer"
                             >
-                              <UserX className="h-3.5 w-3.5 text-rose-400" />
+                              <UserX className="h-3.5 w-3.5 text-[#8F3232] dark:text-rose-300" />
                             </button>
                           )}
                           <button
@@ -430,9 +430,9 @@ export function AdminUsersPage({
                               setConfirmState({ open: true, action: 'permanent_delete', target: u })
                             }
                             title="Permanent delete (Edge Function)"
-                            className="p-1.5 rounded-lg hover:bg-rose-500/10 disabled:opacity-40 cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-[#FCECEC] dark:hover:bg-rose-500/10 disabled:opacity-40 cursor-pointer"
                           >
-                            <Trash2 className="h-3.5 w-3.5 text-rose-500" />
+                            <Trash2 className="h-3.5 w-3.5 text-[#8F3232] dark:text-rose-400" />
                           </button>
                         </div>
                       </td>
@@ -445,7 +445,7 @@ export function AdminUsersPage({
         )}
 
         {/* Pagination */}
-        <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+        <div className="mt-4 flex items-center justify-between text-xs text-[#6E6256] dark:text-[#D3C8B8]">
           <span>
             Showing {paged.length} of {filtered.length} users
           </span>
@@ -470,15 +470,15 @@ export function AdminUsersPage({
 
       {/* Profile Detail Modal */}
       {selectedUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#3B3028]/55 backdrop-blur-sm p-4">
           <Card className="w-full max-w-md space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="font-display text-base font-bold text-[#3B3028] dark:text-[#EDE5D8]">
                 User Profile Details
               </h3>
               <Badge variant="emerald">{selectedUser.role}</Badge>
             </div>
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2 text-xs text-[#3B3028] dark:text-[#EDE5D8]">
               <p><strong>Name:</strong> {selectedUser.full_name}</p>
               <p><strong>Email:</strong> {selectedUser.email}</p>
               <p><strong>Branch:</strong> {selectedUser.branch || '—'}</p>
@@ -497,9 +497,9 @@ export function AdminUsersPage({
 
       {/* Edit Modal */}
       {editingUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#3B3028]/55 backdrop-blur-sm p-4">
           <Card className="w-full max-w-md space-y-4">
-            <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+            <h3 className="font-display text-base font-bold text-[#3B3028] dark:text-[#EDE5D8]">
               Edit Profile: {editingUser.email}
             </h3>
             <div className="space-y-3 text-xs">
@@ -507,25 +507,25 @@ export function AdminUsersPage({
                 value={editForm.full_name}
                 onChange={(e) => setEditForm((f) => ({ ...f, full_name: e.target.value }))}
                 placeholder="Full Name"
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
               <input
                 value={editForm.branch}
                 onChange={(e) => setEditForm((f) => ({ ...f, branch: e.target.value }))}
                 placeholder="Branch"
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
               <input
                 value={editForm.semester}
                 onChange={(e) => setEditForm((f) => ({ ...f, semester: e.target.value }))}
                 placeholder="Semester"
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
               <input
                 value={editForm.target_role}
                 onChange={(e) => setEditForm((f) => ({ ...f, target_role: e.target.value }))}
                 placeholder="Target Role"
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
             </div>
             <div className="flex justify-end gap-2">

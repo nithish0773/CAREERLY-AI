@@ -117,25 +117,25 @@ export function LiveCameraInterviewPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             Live Camera AI Interview (Optional)
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Practice on-camera interview delivery with explicit permission and instant stop control.
           </p>
         </div>
 
         {consentGiven && (
           <Button variant="outline" size="sm" onClick={handleStopInterview}>
-            <Square className="h-3.5 w-3.5 text-rose-400" />
+            <Square className="h-3.5 w-3.5 text-[#8F3232]" />
             Stop Interview Immediately
           </Button>
         )}
       </div>
 
       {/* Honest Disclaimer */}
-      <div className="flex items-start gap-3 rounded-2xl border border-blue-500/25 bg-blue-500/[0.06] px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
-        <Info className="h-4 w-4 text-[#3B82F6] shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 rounded-2xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC] dark:bg-white/[0.03] px-4 py-3 text-xs text-[#3B3028] dark:text-[#EDE5D8]">
+        <Info className="h-4 w-4 text-[#A49B78] shrink-0 mt-0.5" />
         <p>
           Privacy & Fairness Notice: Your camera preview stays local in your browser for self-practice.
           AI evaluation assesses only the written/transcribed answer content you submit—it never
@@ -146,30 +146,30 @@ export function LiveCameraInterviewPage() {
       {!consentGiven ? (
         <Card glow className="max-w-xl mx-auto p-6 sm:p-8 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-purple-500/15 text-[#8B5CF6]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F3EC] dark:bg-white/[0.06] text-[#A49B78]">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#3B3028] dark:text-[#EDE5D8]">
                 Camera & Microphone Consent
               </h2>
-              <p className="text-xs text-slate-500">Explicit permission required before starting</p>
+              <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">Explicit permission required before starting</p>
             </div>
           </div>
 
-          <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+          <ul className="space-y-2 text-xs text-[#6E6256] dark:text-[#D3C8B8]">
             <li className="flex items-center gap-2">
-              <Camera className="h-4 w-4 text-[#22D3EE]" />
+              <Camera className="h-4 w-4 text-[#A49B78]" />
               Video stream is displayed locally as a mirror preview and is not uploaded.
             </li>
             <li className="flex items-center gap-2">
-              <Mic className="h-4 w-4 text-[#8B5CF6]" />
+              <Mic className="h-4 w-4 text-[#A49B78]" />
               Microphone access is requested only while the session is active.
             </li>
           </ul>
 
           {cameraError && (
-            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-400">
+            <div className="rounded-xl border border-[#8F3232]/25 bg-[#FCECEC] dark:bg-rose-500/10 p-3 text-xs text-[#8F3232] dark:text-rose-300">
               {cameraError}
             </div>
           )}
@@ -188,7 +188,7 @@ export function LiveCameraInterviewPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <Card className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold">Local Camera Preview</span>
+              <span className="text-xs font-semibold text-[#3B3028] dark:text-[#EDE5D8]">Local Camera Preview</span>
               <Badge variant="emerald">Live</Badge>
             </div>
             <video
@@ -196,7 +196,7 @@ export function LiveCameraInterviewPage() {
               autoPlay
               muted
               playsInline
-              className="w-full rounded-2xl bg-slate-950 aspect-video object-cover"
+              className="w-full rounded-2xl bg-[#3B3028] aspect-video object-cover"
             />
           </Card>
 
@@ -204,7 +204,7 @@ export function LiveCameraInterviewPage() {
             <Badge variant="cyan">
               Question {qIndex + 1} of {questions.length}
             </Badge>
-            <p className="text-base font-medium text-slate-900 dark:text-white">
+            <p className="text-base font-medium text-[#3B3028] dark:text-[#EDE5D8]">
               {questions[qIndex]?.question_text}
             </p>
             <textarea
@@ -212,7 +212,7 @@ export function LiveCameraInterviewPage() {
               value={responseNotes}
               onChange={(e) => setResponseNotes(e.target.value)}
               placeholder="Summarize or paste your spoken answer for AI evaluation..."
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3 text-xs"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] p-3 text-xs focus:border-[#A49B78] focus:outline-none"
             />
             <Button isLoading={loading} disabled={!responseNotes.trim()} onClick={handleEvaluate}>
               <Send className="h-4 w-4" />
@@ -220,7 +220,7 @@ export function LiveCameraInterviewPage() {
             </Button>
 
             {feedback && (
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-300">
+              <div className="rounded-xl border border-[#4E7A58]/30 bg-[#EAF3EC] dark:bg-emerald-500/10 p-3.5 text-xs text-[#2E5A38] dark:text-emerald-300">
                 {feedback}
               </div>
             )}

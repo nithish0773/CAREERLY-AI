@@ -72,10 +72,10 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             {title}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{subtitle}</p>
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">{subtitle}</p>
         </div>
 
         <Button
@@ -97,8 +97,8 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
               onClick={() => setActiveTab(t.key)}
               className={`rounded-xl px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer ${
                 t.key === activeTab
-                  ? 'bg-emerald-500 text-white border-emerald-500'
-                  : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300'
+                  ? 'bg-[#A49B78] text-white border-[#A49B78]'
+                  : 'border-[#DFD5C5] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#2E2620] text-[#3B3028] dark:text-[#D3C8B8] hover:bg-[#F7F3EC]'
               }`}
             >
               {t.label}
@@ -108,7 +108,7 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
       )}
 
       {currentTab.hidePrivateFileUrl && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-300">
+        <div className="flex items-center gap-2 rounded-xl border border-[#4E7A58]/30 bg-[#EAF3EC] dark:bg-emerald-500/10 px-4 py-2.5 text-xs text-[#2E5A38] dark:text-emerald-300">
           <Lock className="h-4 w-4 shrink-0" />
           Private resume storage paths and download URLs are masked to protect student privacy.
         </div>
@@ -117,7 +117,7 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7E70]" />
             <input
               value={search}
               onChange={(e) => {
@@ -125,7 +125,7 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
                 setPage(1);
               }}
               placeholder="Search records..."
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] pl-9 pr-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] pl-9 pr-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
             />
           </div>
 
@@ -136,16 +136,16 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
         </div>
 
         {loading ? (
-          <div className="py-10 text-center text-xs text-slate-500">Loading records...</div>
+          <div className="py-10 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">Loading records...</div>
         ) : paged.length === 0 ? (
-          <div className="py-10 text-center text-xs text-slate-500">
+          <div className="py-10 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">
             No records found in {currentTab.table}.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-white/10 text-slate-500">
+                <tr className="border-b border-[#DFD5C5] dark:border-white/10 text-[#6E6256] dark:text-[#D3C8B8]">
                   {currentTab.columns.map((col) => (
                     <th key={col.key} className="py-3 pr-4 font-medium">
                       {col.label}
@@ -154,7 +154,7 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
                   <th className="py-3 text-right font-medium">Inspect</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.05]">
+              <tbody className="divide-y divide-[#DFD5C5]/60 dark:divide-white/[0.06]">
                 {paged.map((row, idx) => (
                   <tr key={String(row.id ?? idx)}>
                     {currentTab.columns.map((col) => {
@@ -168,7 +168,7 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
                               ? JSON.stringify(val).slice(0, 40)
                               : String(val);
                       return (
-                        <td key={col.key} className="py-3 pr-4 max-w-[200px] truncate">
+                        <td key={col.key} className="py-3 pr-4 max-w-[200px] truncate text-[#3B3028] dark:text-[#EDE5D8]">
                           {col.key === 'status' ? <Badge variant="emerald">{str}</Badge> : str}
                         </td>
                       );
@@ -177,9 +177,9 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
                       <button
                         type="button"
                         onClick={() => setDetailRow(row)}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-[#F7F3EC] dark:hover:bg-white/10 cursor-pointer"
                       >
-                        <Eye className="h-3.5 w-3.5 text-emerald-400" />
+                        <Eye className="h-3.5 w-3.5 text-[#A49B78]" />
                       </button>
                     </td>
                   </tr>
@@ -189,7 +189,7 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
           </div>
         )}
 
-        <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+        <div className="mt-4 flex items-center justify-between text-xs text-[#6E6256] dark:text-[#D3C8B8]">
           <span>
             {filtered.length} record{filtered.length === 1 ? '' : 's'}
           </span>
@@ -213,12 +213,12 @@ export function AdminDataPage({ title, subtitle, tabs }: AdminDataPageProps) {
       </Card>
 
       {detailRow && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#3B3028]/55 backdrop-blur-sm p-4">
           <Card className="w-full max-w-lg max-h-[80vh] overflow-y-auto space-y-4">
-            <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+            <h3 className="font-display text-base font-bold text-[#3B3028] dark:text-[#EDE5D8]">
               Record Details ({currentTab.table})
             </h3>
-            <pre className="rounded-xl bg-slate-950 p-4 text-[11px] text-emerald-300 overflow-x-auto">
+            <pre className="rounded-xl bg-[#3B3028] p-4 text-[11px] text-[#EDE5D8] overflow-x-auto">
               {JSON.stringify(detailRow, null, 2)}
             </pre>
             <Button size="sm" variant="outline" onClick={() => setDetailRow(null)}>

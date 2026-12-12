@@ -47,10 +47,10 @@ export function AdminReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             Reports & Exports
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Generate live Supabase reports, export CSVs, or print formatted views.
           </p>
         </div>
@@ -83,20 +83,20 @@ export function AdminReportsPage() {
             }}
             className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
               rep.key === selectedKey
-                ? 'border-emerald-500 bg-emerald-500/10'
-                : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] hover:border-emerald-500/40'
+                ? 'border-[#A49B78] bg-[#A49B78]/15 dark:bg-[#A49B78]/20'
+                : 'border-[#DFD5C5] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#2E2620] hover:border-[#A49B78]/60'
             }`}
           >
-            <BarChart3 className="h-4 w-4 text-emerald-400 mb-2" />
-            <p className="text-xs font-semibold text-slate-900 dark:text-white">{rep.label}</p>
-            <p className="font-mono text-[11px] text-slate-500 mt-0.5">{rep.table}</p>
+            <BarChart3 className="h-4 w-4 text-[#A49B78] mb-2" />
+            <p className="text-xs font-semibold text-[#3B3028] dark:text-[#EDE5D8]">{rep.label}</p>
+            <p className="font-mono text-[11px] text-[#6E6256] dark:text-[#D3C8B8] mt-0.5">{rep.table}</p>
           </button>
         ))}
       </div>
 
       <Card className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+          <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
             {activeReport.label}
           </h2>
           <Button size="sm" isLoading={loading} onClick={handleGenerate}>
@@ -105,14 +105,14 @@ export function AdminReportsPage() {
         </div>
 
         {rows.length === 0 ? (
-          <p className="text-xs text-slate-500 py-8 text-center">
+          <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] py-8 text-center">
             Click &ldquo;Generate Report&rdquo; to query live records from {activeReport.table}.
           </p>
         ) : (
           <div className="overflow-x-auto max-h-96">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-white/10 text-slate-500">
+                <tr className="border-b border-[#DFD5C5] dark:border-white/10 text-[#6E6256] dark:text-[#D3C8B8]">
                   {Object.keys(rows[0]).map((col) => (
                     <th key={col} className="py-2 pr-4 font-medium">
                       {col}
@@ -120,7 +120,7 @@ export function AdminReportsPage() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.05]">
+              <tbody className="divide-y divide-[#DFD5C5]/60 dark:divide-white/[0.06]">
                 {rows.map((r, i) => (
                   <tr key={i}>
                     {Object.keys(rows[0]).map((col) => (

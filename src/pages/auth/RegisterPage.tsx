@@ -91,29 +91,29 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center bg-[#f8fafc] dark:bg-[#080B16] bg-grid-pattern px-4 py-12">
+    <div className="min-h-screen flex flex-col justify-center bg-[#EDE5D8] dark:bg-[#231D18] bg-grid-pattern px-4 py-12">
       <div className="absolute top-5 right-5">
         <ThemeToggle />
       </div>
 
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <Link to="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#3B82F6]">
-              <Sparkles className="h-5 w-5 text-white" />
+          <Link to="/" className="inline-flex items-center gap-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B3028] shadow-sm">
+              <Sparkles className="h-5 w-5 text-[#A49B78]" />
             </div>
-            <span className="font-display text-xl font-bold text-slate-900 dark:text-white">
-              CAREERLY <span className="text-[#8B5CF6]">AI</span>
+            <span className="font-display text-xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
+              CAREERLY <span className="text-[#A49B78]">AI</span>
             </span>
           </Link>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Create your personalized career readiness workspace
           </p>
         </div>
 
         <Card glow className="p-6 sm:p-8">
           <div className="mb-5 flex items-center justify-between">
-            <h1 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
               Student Registration
             </h1>
             <Badge variant={isConfigured ? 'emerald' : 'amber'}>
@@ -122,7 +122,7 @@ export function RegisterPage() {
           </div>
 
           {!isConfigured && (
-            <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-300 flex items-start gap-2">
+            <div className="mb-4 rounded-xl border border-[#E8D4A6] bg-[#FBF4E4] px-3.5 py-2.5 text-xs text-[#7A591B] flex items-start gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>
                 Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to your{' '}
@@ -132,21 +132,21 @@ export function RegisterPage() {
           )}
 
           {error && (
-            <div className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-400">
+            <div className="mb-4 rounded-xl border border-[#EBC1C1] bg-[#FCECEC] px-3.5 py-2.5 text-xs text-[#8F3232]">
               {error}
             </div>
           )}
 
           {!registrationAllowed ? (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-300">
+            <div className="rounded-xl border border-[#E8D4A6] bg-[#FBF4E4] p-4 text-xs text-[#7A591B]">
               New student registrations are currently paused by the platform administrator.
             </div>
           ) : successMsg ? (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-400 flex items-start gap-3">
+            <div className="rounded-xl border border-[#B9D8C0] bg-[#EAF3EC] p-4 text-sm text-[#2E5A38] flex items-start gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium">Registration successful</p>
-                <p className="text-xs text-emerald-300/80 mt-1">{successMsg}</p>
+                <p className="text-xs mt-1">{successMsg}</p>
                 <Link to="/login" className="inline-block mt-3 text-xs font-semibold underline">
                   Go to Sign In
                 </Link>
@@ -155,39 +155,39 @@ export function RegisterPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#3B3028] dark:text-[#D3C8B8] mb-1.5">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7E70]" />
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Aarav Sharma"
-                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white focus:border-[#8B5CF6] focus:outline-none"
+                    className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] pl-10 pr-4 py-2.5 text-sm text-[#3B3028] dark:text-[#EDE5D8] focus:border-[#A49B78] focus:bg-white dark:focus:bg-[#2E2620] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#3B3028] dark:text-[#D3C8B8] mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7E70]" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@college.edu"
-                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white focus:border-[#8B5CF6] focus:outline-none"
+                    className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] pl-10 pr-4 py-2.5 text-sm text-[#3B3028] dark:text-[#EDE5D8] focus:border-[#A49B78] focus:bg-white dark:focus:bg-[#2E2620] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#3B3028] dark:text-[#D3C8B8] mb-1.5">
                   Password
                 </label>
                 <PasswordInput
@@ -198,7 +198,7 @@ export function RegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#3B3028] dark:text-[#D3C8B8] mb-1.5">
                   Confirm Password
                 </label>
                 <PasswordInput
@@ -223,9 +223,9 @@ export function RegisterPage() {
             />
           )}
 
-          <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-6 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">
             Already registered?{' '}
-            <Link to="/login" className="font-medium text-[#8B5CF6] hover:underline">
+            <Link to="/login" className="font-semibold text-[#3B3028] dark:text-[#A49B78] hover:underline">
               Sign in
             </Link>
           </p>

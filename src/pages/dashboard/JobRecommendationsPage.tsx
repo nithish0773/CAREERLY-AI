@@ -83,12 +83,12 @@ export function JobRecommendationsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
               AI Job Role Identification
             </h1>
             <Badge variant="emerald">Resume-Grounded</Badge>
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Recommends suitable roles based strictly on your uploaded resume evidence, skills,
             education, and career preferences.
           </p>
@@ -104,32 +104,32 @@ export function JobRecommendationsPage() {
       <Card>
         <div className="grid gap-4 sm:grid-cols-2 text-xs">
           <div>
-            <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1.5">
               Preferred Industry
             </label>
             <input
               value={industry}
               onChange={(e) => setIndustry(e.target.value)}
               placeholder="e.g. Cloud SaaS, FinTech, AI/ML"
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3.5 py-2.5"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3.5 py-2.5 focus:border-[#A49B78] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1.5">
               Target Companies (comma-separated)
             </label>
             <input
               value={targetCompanies}
               onChange={(e) => setTargetCompanies(e.target.value)}
               placeholder={profile?.target_company || 'e.g. Google, Microsoft, Amazon'}
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3.5 py-2.5"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3.5 py-2.5 focus:border-[#A49B78] focus:outline-none"
             />
           </div>
         </div>
       </Card>
 
       {errorMsg && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-400">
+        <div className="rounded-xl border border-[#8F3232]/25 bg-[#FCECEC] dark:bg-rose-500/10 px-4 py-3 text-xs text-[#8F3232] dark:text-rose-300">
           {errorMsg}
         </div>
       )}
@@ -140,11 +140,11 @@ export function JobRecommendationsPage() {
         />
       ) : recs.length === 0 ? (
         <Card className="p-8 text-center space-y-3">
-          <Briefcase className="h-8 w-8 text-[#8B5CF6] mx-auto" />
-          <p className="text-sm font-medium text-slate-900 dark:text-white">
+          <Briefcase className="h-8 w-8 text-[#A49B78] mx-auto" />
+          <p className="text-sm font-medium text-[#3B3028] dark:text-[#EDE5D8]">
             No job recommendations generated yet
           </p>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
+          <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] max-w-md mx-auto">
             Upload your resume in the Resume Analyzer first, then click &ldquo;Identify Matching
             Roles&rdquo; above.
           </p>
@@ -155,10 +155,10 @@ export function JobRecommendationsPage() {
             <Card key={rec.id} hoverable className="space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                  <h2 className="font-display text-lg font-bold text-[#3B3028] dark:text-[#EDE5D8]">
                     {rec.job_role}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">{rec.reasoning}</p>
+                  <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] mt-0.5">{rec.reasoning}</p>
                 </div>
                 <Badge variant={rec.match_percentage >= 75 ? 'emerald' : 'cyan'}>
                   {rec.match_percentage}% Match
@@ -169,7 +169,7 @@ export function JobRecommendationsPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <p className="font-semibold text-emerald-400 mb-1.5">Available Skills</p>
+                  <p className="font-semibold text-[#2E5A38] dark:text-emerald-300 mb-1.5">Available Skills</p>
                   <div className="flex flex-wrap gap-1.5">
                     {rec.available_skills.map((s) => (
                       <Badge key={s} variant="emerald">{s}</Badge>
@@ -177,7 +177,7 @@ export function JobRecommendationsPage() {
                   </div>
                 </div>
                 <div>
-                  <p className="font-semibold text-rose-400 mb-1.5">Missing Skills</p>
+                  <p className="font-semibold text-[#8F3232] dark:text-rose-300 mb-1.5">Missing Skills</p>
                   <div className="flex flex-wrap gap-1.5">
                     {rec.missing_skills.map((s) => (
                       <Badge key={s} variant="rose">{s}</Badge>
@@ -187,19 +187,19 @@ export function JobRecommendationsPage() {
               </div>
 
               {rec.resume_evidence.length > 0 && (
-                <div className="rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] p-3 text-xs space-y-1">
-                  <p className="font-semibold text-slate-900 dark:text-white">Resume Evidence</p>
+                <div className="rounded-xl bg-[#F7F3EC] dark:bg-white/[0.02] border border-[#DFD5C5] dark:border-white/[0.06] p-3 text-xs space-y-1">
+                  <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8]">Resume Evidence</p>
                   {rec.resume_evidence.map((ev) => (
-                    <p key={ev} className="text-slate-600 dark:text-slate-400 flex items-start gap-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#22D3EE] shrink-0 mt-0.5" />
+                    <p key={ev} className="text-[#6E6256] dark:text-[#D3C8B8] flex items-start gap-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#A49B78] shrink-0 mt-0.5" />
                       <span>{ev}</span>
                     </p>
                   ))}
                 </div>
               )}
 
-              <div className="flex items-center justify-between border-t border-slate-200 dark:border-white/[0.06] pt-3 text-xs">
-                <span className="text-slate-500 truncate max-w-[260px]">
+              <div className="flex items-center justify-between border-t border-[#DFD5C5] dark:border-white/[0.06] pt-3 text-xs">
+                <span className="text-[#6E6256] dark:text-[#D3C8B8] truncate max-w-[260px]">
                   Next: {rec.next_steps[0] || 'Run Skill Gap Analysis'}
                 </span>
                 <Link to="/dashboard/skill-gap">

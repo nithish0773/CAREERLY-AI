@@ -55,15 +55,15 @@ export function AdminLayout() {
   };
 
   const SidebarBody = (
-    <div className="flex h-full flex-col bg-[#080B16] text-slate-200 border-r border-white/[0.07]">
-      <div className="flex h-16 items-center gap-2.5 border-b border-white/[0.07] px-4">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400">
+    <div className="flex h-full flex-col bg-[#3B3028] text-[#EDE5D8] border-r border-[#DFD5C5]/20">
+      <div className="flex h-16 items-center gap-2.5 border-b border-white/10 px-4">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#A49B78]/25 border border-[#A49B78]/50 text-[#EDE5D8]">
           <ShieldCheck className="h-4.5 w-4.5" />
         </div>
         <div className="min-w-0">
           <p className="font-display text-sm font-bold text-white truncate">CAREERLY AI</p>
-          <p className="text-[10px] font-medium text-emerald-400 uppercase tracking-wider">
-            Super Admin
+          <p className="text-[10px] font-medium text-[#D3C8B8] uppercase tracking-wider">
+            Admin Control
           </p>
         </div>
       </div>
@@ -81,8 +81,8 @@ export function AdminLayout() {
                 cn(
                   'flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium transition-all',
                   isActive
-                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
+                    ? 'bg-[#A49B78] text-white shadow-sm'
+                    : 'text-[#D3C8B8] hover:bg-white/[0.08] hover:text-white'
                 )
               }
             >
@@ -93,19 +93,19 @@ export function AdminLayout() {
         })}
       </nav>
 
-      <div className="border-t border-white/[0.07] p-3">
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.04] px-3 py-2.5">
+      <div className="border-t border-white/10 p-3">
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.08] px-3 py-2.5">
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-white">
               {profile?.full_name || 'Admin'}
             </p>
-            <p className="truncate text-[10px] text-slate-400">{profile?.email}</p>
+            <p className="truncate text-[10px] text-[#D3C8B8]">{profile?.email}</p>
           </div>
           <button
             type="button"
             onClick={handleSignOut}
             title="Sign Out"
-            className="text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+            className="text-[#D3C8B8] hover:text-rose-300 transition-colors cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -115,17 +115,17 @@ export function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] dark:bg-[#0B0F1E] text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex bg-[#EDE5D8] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8]">
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{SidebarBody}</aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-black/65" onClick={() => setMobileOpen(false)} />
+          <div className="fixed inset-0 bg-[#3B3028]/60" onClick={() => setMobileOpen(false)} />
           <aside className="relative z-10 w-64 h-full">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="absolute top-4 right-3 text-slate-400 hover:text-white"
+              className="absolute top-4 right-3 text-[#D3C8B8] hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -135,12 +135,12 @@ export function AdminLayout() {
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200/80 dark:border-white/[0.07] bg-white/85 dark:bg-[#080B16]/85 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#DFD5C5] dark:border-white/10 bg-[#FFFFFF]/90 dark:bg-[#2E2620]/90 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10"
+              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DFD5C5] dark:border-white/15"
             >
               <Menu className="h-5 w-5" />
             </button>

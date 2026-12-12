@@ -163,10 +163,10 @@ export function ResumeBuilderPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             AI Resume Builder & Version History
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Edit sections, accept AI improvements grounded in your real experience, track versions,
             and export to PDF.
           </p>
@@ -192,7 +192,7 @@ export function ResumeBuilderPage() {
       </div>
 
       {loading ? (
-        <Card className="py-10 text-center text-xs text-slate-500">Loading resume builder...</Card>
+        <Card className="py-10 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">Loading resume builder...</Card>
       ) : showPreview ? (
         <Card className="bg-white text-slate-900 p-8 sm:p-12 max-w-3xl mx-auto shadow-xl print:shadow-none print:border-none">
           <div className="border-b border-slate-300 pb-4 mb-5">
@@ -242,44 +242,44 @@ export function ResumeBuilderPage() {
           <Card className="lg:col-span-7 space-y-4 text-xs">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="block font-medium mb-1">Full Name</label>
+                <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Full Name</label>
                 <input
                   value={draft.full_name}
                   onChange={(e) => setDraft((d) => ({ ...d, full_name: e.target.value }))}
-                  className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                  className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block font-medium mb-1">Email</label>
+                <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Email</label>
                 <input
                   value={draft.email}
                   onChange={(e) => setDraft((d) => ({ ...d, email: e.target.value }))}
-                  className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                  className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Professional Summary</label>
+              <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Professional Summary</label>
               <textarea
                 rows={3}
                 value={draft.summary}
                 onChange={(e) => setDraft((d) => ({ ...d, summary: e.target.value }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] p-3 focus:border-[#A49B78] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Education</label>
+              <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Education</label>
               <input
                 value={draft.education}
                 onChange={(e) => setDraft((d) => ({ ...d, education: e.target.value }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Technical Skills (comma-separated)</label>
+              <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Technical Skills (comma-separated)</label>
               <input
                 value={draft.technical_skills.join(', ')}
                 onChange={(e) =>
@@ -288,22 +288,22 @@ export function ResumeBuilderPage() {
                     technical_skills: e.target.value.split(',').map((s) => s.trim()).filter(Boolean),
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Experience</label>
+              <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Experience</label>
               <textarea
                 rows={3}
                 value={draft.experience}
                 onChange={(e) => setDraft((d) => ({ ...d, experience: e.target.value }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] p-3 focus:border-[#A49B78] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Projects (one per line)</label>
+              <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Projects (one per line)</label>
               <textarea
                 rows={3}
                 value={draft.projects.join('\n')}
@@ -313,49 +313,49 @@ export function ResumeBuilderPage() {
                     projects: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] p-3 focus:border-[#A49B78] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Version Change Summary</label>
+              <label className="block font-medium text-[#3B3028] dark:text-[#EDE5D8] mb-1">Version Change Summary</label>
               <input
                 value={changeNote}
                 onChange={(e) => setChangeNote(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
             </div>
           </Card>
 
           <div className="lg:col-span-5 space-y-6">
             <Card className="space-y-3">
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+              <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                 AI Suggestions ({suggestions.length})
               </h2>
               {suggestions.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">
                   Click &ldquo;AI Suggestions&rdquo; above to get tailored improvements.
                 </p>
               ) : (
                 <div className="space-y-2.5 max-h-64 overflow-y-auto">
                   {suggestions.map((s) => (
-                    <div key={s.id} className="rounded-xl border border-slate-200 dark:border-white/10 p-3 text-xs space-y-1.5">
+                    <div key={s.id} className="rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] p-3 text-xs space-y-1.5">
                       <div className="flex justify-between">
                         <Badge variant="purple">{s.section}</Badge>
                         <Badge variant={s.status === 'accepted' ? 'emerald' : s.status === 'rejected' ? 'rose' : 'neutral'}>
                           {s.status}
                         </Badge>
                       </div>
-                      <p className="text-slate-700 dark:text-slate-200">{s.suggested_text}</p>
-                      <p className="text-[11px] text-slate-500">{s.reason}</p>
+                      <p className="text-[#3B3028] dark:text-[#EDE5D8]">{s.suggested_text}</p>
+                      <p className="text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">{s.reason}</p>
                       {s.status === 'pending' && (
                         <div className="flex gap-2 pt-1">
                           <Button size="sm" variant="outline" onClick={() => handleSuggestionAction(s, 'accepted')}>
-                            <Check className="h-3 w-3 text-emerald-400" />
+                            <Check className="h-3 w-3 text-[#4E7A58]" />
                             Accept
                           </Button>
                           <Button size="sm" variant="ghost" onClick={() => handleSuggestionAction(s, 'rejected')}>
-                            <X className="h-3 w-3 text-rose-400" />
+                            <X className="h-3 w-3 text-[#8F3232]" />
                             Reject
                           </Button>
                         </div>
@@ -367,24 +367,24 @@ export function ResumeBuilderPage() {
             </Card>
 
             <Card className="space-y-3">
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                <History className="h-4 w-4 text-[#22D3EE]" />
+              <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] flex items-center gap-2">
+                <History className="h-4 w-4 text-[#A49B78]" />
                 Version History ({versions.length})
               </h2>
               {versions.length === 0 ? (
-                <p className="text-xs text-slate-500">No saved versions yet.</p>
+                <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">No saved versions yet.</p>
               ) : (
                 <div className="space-y-2 max-h-60 overflow-y-auto">
                   {versions.map((v) => (
                     <div
                       key={v.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-white/10 p-3 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] p-3 text-xs"
                     >
                       <div>
-                        <p className="font-semibold">
+                        <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                           v{v.version_number} — {v.change_summary}
                         </p>
-                        <p className="text-[11px] font-mono text-slate-500">
+                        <p className="text-[11px] font-mono text-[#6E6256] dark:text-[#D3C8B8]">
                           {new Date(v.created_at).toLocaleString()}
                         </p>
                       </div>

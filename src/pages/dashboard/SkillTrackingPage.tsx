@@ -72,10 +72,10 @@ export function SkillTrackingPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             Persistent Skill Tracking
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Tracks proficiency, assessment history, and practical evidence across sessions in
             Supabase.
           </p>
@@ -87,7 +87,7 @@ export function SkillTrackingPage() {
             onChange={(e) => setNewSkill(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleAddSkill()}
             placeholder="Track a new skill..."
-            className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-3 py-2 text-xs"
+            className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#FFFFFF] dark:bg-[#2E2620] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
           />
           <Button size="sm" onClick={handleAddSkill}>
             <Plus className="h-4 w-4" />
@@ -97,33 +97,33 @@ export function SkillTrackingPage() {
       </div>
 
       {loading ? (
-        <Card className="py-10 text-center text-xs text-slate-500">Loading tracked skills...</Card>
+        <Card className="py-10 text-center text-xs text-[#6E6256] dark:text-[#D3C8B8]">Loading tracked skills...</Card>
       ) : skills.length === 0 ? (
-        <Card className="p-8 text-center text-sm text-slate-500">
+        <Card className="p-8 text-center text-sm text-[#6E6256] dark:text-[#D3C8B8]">
           No skills tracked yet. Upload a resume or add skills above.
         </Card>
       ) : (
         <>
           <Card>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-4">
+            <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-4">
               Skill Proficiency Overview
             </h2>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={skills.slice(0, 12)}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
-                  <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} domain={[0, 100]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(164,155,120,0.22)" />
+                  <XAxis dataKey="name" stroke="#8A7E70" fontSize={11} tickLine={false} />
+                  <YAxis stroke="#8A7E70" fontSize={11} tickLine={false} domain={[0, 100]} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#111827',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      backgroundColor: '#3B3028',
+                      border: '1px solid rgba(223,213,197,0.25)',
                       borderRadius: '12px',
-                      color: '#f8fafc',
+                      color: '#EDE5D8',
                       fontSize: '12px',
                     }}
                   />
-                  <Bar dataKey="proficiency" name="Proficiency %" fill="#8B5CF6" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="proficiency" name="Proficiency %" fill="#A49B78" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -131,8 +131,8 @@ export function SkillTrackingPage() {
 
           <div className="grid gap-6 lg:grid-cols-12">
             <Card className="lg:col-span-7 space-y-4">
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                <Award className="h-4.5 w-4.5 text-[#22D3EE]" />
+              <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] flex items-center gap-2">
+                <Award className="h-4.5 w-4.5 text-[#A49B78]" />
                 Tracked Skills ({skills.length})
               </h2>
               <div className="space-y-3">
@@ -140,12 +140,12 @@ export function SkillTrackingPage() {
                   <div key={sk.id} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-900 dark:text-white">{sk.name}</span>
+                        <span className="font-semibold text-[#3B3028] dark:text-[#EDE5D8]">{sk.name}</span>
                         <Badge variant={sk.source === 'verified' ? 'emerald' : 'neutral'}>
                           {sk.source}
                         </Badge>
                       </div>
-                      <span className="font-mono text-slate-500">
+                      <span className="font-mono text-[#6E6256] dark:text-[#D3C8B8]">
                         {sk.proficiency}% / {sk.target_proficiency ?? 80}%
                       </span>
                     </div>
@@ -159,11 +159,11 @@ export function SkillTrackingPage() {
             </Card>
 
             <Card className="lg:col-span-5 space-y-4">
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+              <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                 Assessment & Evidence History
               </h2>
               {evidence.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">
                   Complete weekly assessments or verified projects to record evidence.
                 </p>
               ) : (
@@ -171,14 +171,14 @@ export function SkillTrackingPage() {
                   {evidence.map((ev) => (
                     <div
                       key={ev.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-white/10 p-3 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] p-3 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                        <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8] flex items-center gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#4E7A58]" />
                           {ev.skill_name}
                         </p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">
                           {ev.evidence_type} · {ev.notes || 'Recorded'}
                         </p>
                       </div>

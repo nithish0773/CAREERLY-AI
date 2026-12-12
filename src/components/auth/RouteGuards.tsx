@@ -9,7 +9,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (loading || signingOut || (user && profileLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-[#080B16]">
+      <div className="min-h-screen flex items-center justify-center bg-[#EDE5D8] dark:bg-[#231D18]">
         <AILoadingPulse label="Verifying authentication session..." />
       </div>
     );
@@ -32,7 +32,7 @@ export function PublicAuthRoute({ children }: { children: React.ReactNode }) {
 
   if (loading || signingOut || (user && profileLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-[#080B16]">
+      <div className="min-h-screen flex items-center justify-center bg-[#EDE5D8] dark:bg-[#231D18]">
         <AILoadingPulse label="Checking session..." />
       </div>
     );
@@ -51,7 +51,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
 
   if (loading || signingOut || (user && profileLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-[#080B16]">
+      <div className="min-h-screen flex items-center justify-center bg-[#EDE5D8] dark:bg-[#231D18]">
         <AILoadingPulse label="Verifying administrator privileges..." />
       </div>
     );
@@ -73,7 +73,7 @@ export function PublicAdminRoute({ children }: { children: React.ReactNode }) {
 
   if (loading || signingOut || (user && profileLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-[#080B16]">
+      <div className="min-h-screen flex items-center justify-center bg-[#EDE5D8] dark:bg-[#231D18]">
         <AILoadingPulse label="Checking administrator session..." />
       </div>
     );

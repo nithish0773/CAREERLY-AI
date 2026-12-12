@@ -234,12 +234,12 @@ export function ResumeAnalyzerPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
               AI Resume Analyzer
             </h1>
             <Badge variant="emerald">Gemini AI · Server-Side</Badge>
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Upload your PDF resume for private storage, Gemini AI extraction, ATS scoring, and
             editable skill records.
           </p>
@@ -278,19 +278,19 @@ export function ResumeAnalyzerPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-7 flex flex-col justify-between space-y-4">
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-1">
+            <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-1">
               Upload Resume PDF
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            <p className="text-xs text-[#8A7E70] dark:text-[#D3C8B8] mb-4">
               Stored privately in Supabase Storage (5 MB max, PDF only).
             </p>
 
-            <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.02] p-7 text-center hover:border-[#8B5CF6]/60 transition-colors cursor-pointer">
-              <Upload className="h-8 w-8 text-[#8B5CF6] mb-2.5" />
-              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-white/[0.02] p-7 text-center hover:border-[#A49B78] transition-colors cursor-pointer">
+              <Upload className="h-8 w-8 text-[#A49B78] mb-2.5" />
+              <span className="text-sm font-medium text-[#3B3028] dark:text-[#EDE5D8]">
                 Choose a PDF resume or drag it here
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <span className="text-xs text-[#6E6256] dark:text-[#D3C8B8] mt-1">
                 Text-based PDF only, up to 5 MB
               </span>
               <input
@@ -302,23 +302,23 @@ export function ResumeAnalyzerPage() {
             </label>
 
             {fileError && (
-              <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-400">
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#8F3232]/25 bg-[#FCECEC] dark:bg-rose-500/10 px-3.5 py-2 text-xs text-[#8F3232] dark:text-rose-300">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 {fileError}
               </div>
             )}
 
             {analysisError && (
-              <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-400">
+              <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#8F3232]/25 bg-[#FCECEC] dark:bg-rose-500/10 px-3.5 py-2.5 text-xs text-[#8F3232] dark:text-rose-300">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{analysisError}</span>
               </div>
             )}
 
             {selectedFile && !fileError && (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#080B16] px-3.5 py-2.5 text-xs">
-                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-                  <FileText className="h-4 w-4 text-[#22D3EE]" />
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#231D18] px-3.5 py-2.5 text-xs">
+                <div className="flex items-center gap-2 text-[#3B3028] dark:text-[#EDE5D8]">
+                  <FileText className="h-4 w-4 text-[#A49B78]" />
                   <span className="font-medium">{selectedFile.name}</span>
                   <Badge variant="cyan">Text Extracted</Badge>
                 </div>
@@ -337,7 +337,7 @@ export function ResumeAnalyzerPage() {
           ) : (
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                   ATS-Style Score
                 </h2>
                 <Badge variant={resume?.ats_score ? 'emerald' : 'neutral'}>
@@ -345,13 +345,13 @@ export function ResumeAnalyzerPage() {
                 </Badge>
               </div>
               <div className="flex items-baseline gap-2 my-3">
-                <span className="font-display text-5xl font-extrabold text-[#8B5CF6]">
+                <span className="font-display text-5xl font-extrabold text-[#A49B78]">
                   {resume?.ats_score ?? '—'}
                 </span>
-                <span className="text-sm text-slate-500 dark:text-slate-400">/ 100</span>
+                <span className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">/ 100</span>
               </div>
               <ProgressBar value={resume?.ats_score ?? 0} color="purple" className="mb-4" />
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] leading-relaxed">
                 {resume
                   ? 'Evaluated by Gemini AI for structure, measurable impact, and technical depth.'
                   : 'Upload a PDF resume and click "Analyze with Gemini AI" to generate your score.'}
@@ -364,7 +364,7 @@ export function ResumeAnalyzerPage() {
       {loadingInitial ? (
         <AILoadingPulse label="Loading saved resume..." />
       ) : !resume ? (
-        <Card className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+        <Card className="p-8 text-center text-sm text-[#6E6256] dark:text-[#D3C8B8]">
           No analyzed resume found yet. Upload a PDF above to get started.
         </Card>
       ) : (
@@ -373,36 +373,36 @@ export function ResumeAnalyzerPage() {
           <div className="grid gap-5 md:grid-cols-2">
             <Card>
               <div className="flex items-center gap-2 mb-3">
-                <GraduationCap className="h-4.5 w-4.5 text-[#3B82F6]" />
-                <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                <GraduationCap className="h-4.5 w-4.5 text-[#A49B78]" />
+                <h3 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                   Candidate & Education
                 </h3>
               </div>
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs text-slate-500 dark:text-slate-400">Full Name</label>
+                  <label className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">Full Name</label>
                   {isEditing ? (
                     <input
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-sm focus:border-[#A49B78] focus:outline-none"
                     />
                   ) : (
-                    <p className="text-sm font-medium text-slate-900 dark:text-white mt-0.5">
+                    <p className="text-sm font-medium text-[#3B3028] dark:text-[#EDE5D8] mt-0.5">
                       {resume.extracted_name || '—'}
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="text-xs text-slate-500 dark:text-slate-400">Education</label>
+                  <label className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">Education</label>
                   {isEditing ? (
                     <input
                       value={editEducation}
                       onChange={(e) => setEditEducation(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-sm focus:border-[#A49B78] focus:outline-none"
                     />
                   ) : (
-                    <p className="text-sm text-slate-700 dark:text-slate-300 mt-0.5">
+                    <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8] mt-0.5">
                       {resume.education || '—'}
                     </p>
                   )}
@@ -412,8 +412,8 @@ export function ResumeAnalyzerPage() {
 
             <Card>
               <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="h-4.5 w-4.5 text-[#8B5CF6]" />
-                <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                <Sparkles className="h-4.5 w-4.5 text-[#A49B78]" />
+                <h3 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                   Extracted Technical Skills
                 </h3>
               </div>
@@ -425,7 +425,7 @@ export function ResumeAnalyzerPage() {
                       <button
                         type="button"
                         onClick={() => removeSkill(skill)}
-                        className="ml-1 hover:text-rose-400 cursor-pointer"
+                        className="ml-1 hover:text-[#8F3232] cursor-pointer"
                         aria-label={`Remove ${skill}`}
                       >
                         <X className="h-3 w-3" />
@@ -441,7 +441,7 @@ export function ResumeAnalyzerPage() {
                     onChange={(e) => setNewSkill(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
                     placeholder="Add skill (e.g. Docker)"
-                    className="flex-1 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-1.5 text-xs"
+                    className="flex-1 rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-1.5 text-xs focus:border-[#A49B78] focus:outline-none"
                   />
                   <Button size="sm" variant="outline" onClick={addSkill}>
                     <Plus className="h-3.5 w-3.5" />
@@ -453,30 +453,30 @@ export function ResumeAnalyzerPage() {
 
             <Card>
               <div className="flex items-center gap-2 mb-3">
-                <FolderCode className="h-4.5 w-4.5 text-[#22D3EE]" />
-                <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                <FolderCode className="h-4.5 w-4.5 text-[#A49B78]" />
+                <h3 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                   Projects & Experience
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              <ul className="space-y-2 text-sm text-[#6E6256] dark:text-[#D3C8B8]">
                 {resume.projects_summary.length === 0 ? (
-                  <li className="text-xs text-slate-500">No projects extracted.</li>
+                  <li className="text-xs text-[#8A7E70]">No projects extracted.</li>
                 ) : (
                   resume.projects_summary.map((proj) => (
                     <li key={proj} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#22D3EE] shrink-0" />
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#A49B78] shrink-0" />
                       <span>{proj}</span>
                     </li>
                   ))
                 )}
               </ul>
-              <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.06] flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-                <Briefcase className="h-3.5 w-3.5 text-[#3B82F6] shrink-0" />
+              <div className="mt-4 pt-3 border-t border-[#DFD5C5] dark:border-white/10 flex items-center gap-2 text-xs text-[#6E6256] dark:text-[#D3C8B8]">
+                <Briefcase className="h-3.5 w-3.5 text-[#A49B78] shrink-0" />
                 {isEditing ? (
                   <input
                     value={editExperience}
                     onChange={(e) => setEditExperience(e.target.value)}
-                    className="w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-2.5 py-1 text-xs"
+                    className="w-full rounded-lg border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-2.5 py-1 text-xs focus:border-[#A49B78] focus:outline-none"
                   />
                 ) : (
                   <span>{resume.experience || 'No experience summary extracted.'}</span>
@@ -486,18 +486,18 @@ export function ResumeAnalyzerPage() {
 
             <Card>
               <div className="flex items-center gap-2 mb-3">
-                <Award className="h-4.5 w-4.5 text-emerald-400" />
-                <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                <Award className="h-4.5 w-4.5 text-[#4E7A58]" />
+                <h3 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                   Certifications
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              <ul className="space-y-2 text-sm text-[#6E6256] dark:text-[#D3C8B8]">
                 {resume.certifications.length === 0 ? (
-                  <li className="text-xs text-slate-500">No certifications listed.</li>
+                  <li className="text-xs text-[#8A7E70]">No certifications listed.</li>
                 ) : (
                   resume.certifications.map((cert) => (
                     <li key={cert} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 text-[#4E7A58] shrink-0" />
                       <span>{cert}</span>
                     </li>
                   ))
@@ -509,18 +509,18 @@ export function ResumeAnalyzerPage() {
           {/* Feedback Grid */}
           <div className="grid gap-5 lg:grid-cols-3">
             <Card>
-              <h3 className="font-display text-sm font-semibold text-emerald-400 mb-3">Strengths</h3>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <h3 className="font-display text-sm font-semibold text-[#2E5A38] dark:text-emerald-300 mb-3">Strengths</h3>
+              <ul className="space-y-2 text-xs text-[#6E6256] dark:text-[#D3C8B8] leading-relaxed">
                 {resume.strengths.map((item) => (
                   <li key={item}>• {item}</li>
                 ))}
               </ul>
             </Card>
             <Card>
-              <h3 className="font-display text-sm font-semibold text-amber-400 mb-3">
+              <h3 className="font-display text-sm font-semibold text-[#7A591B] dark:text-amber-300 mb-3">
                 Weaknesses & Missing Skills
               </h3>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <ul className="space-y-2 text-xs text-[#6E6256] dark:text-[#D3C8B8] leading-relaxed mb-3">
                 {resume.weaknesses.map((item) => (
                   <li key={item}>• {item}</li>
                 ))}
@@ -534,10 +534,10 @@ export function ResumeAnalyzerPage() {
               </div>
             </Card>
             <Card>
-              <h3 className="font-display text-sm font-semibold text-[#22D3EE] mb-3">
+              <h3 className="font-display text-sm font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-3">
                 Improvement Suggestions
               </h3>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <ul className="space-y-2 text-xs text-[#6E6256] dark:text-[#D3C8B8] leading-relaxed">
                 {resume.suggestions.map((item) => (
                   <li key={item}>• {item}</li>
                 ))}

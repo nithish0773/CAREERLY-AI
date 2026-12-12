@@ -123,12 +123,12 @@ export function RoadmapPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
               Five-Week Personalized Roadmap
             </h1>
             <Badge variant="emerald">Gemini AI · Persistent</Badge>
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             {roadmap ? roadmap.title : 'Generate a 5-week sprint tailored to your target role and skill gaps.'}
           </p>
         </div>
@@ -137,8 +137,8 @@ export function RoadmapPage() {
           {roadmap && (
             <Card className="px-4 py-2 flex items-center gap-3">
               <div>
-                <p className="text-[11px] text-slate-500">Sprint</p>
-                <p className="font-display text-base font-bold text-[#8B5CF6]">{overallPct}%</p>
+                <p className="text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">Sprint</p>
+                <p className="font-display text-base font-bold text-[#A49B78]">{overallPct}%</p>
               </div>
               <div className="w-24">
                 <ProgressBar value={overallPct} color="purple" />
@@ -158,10 +158,10 @@ export function RoadmapPage() {
         />
       ) : !roadmap || weeks.length === 0 ? (
         <Card className="p-8 text-center space-y-3">
-          <p className="text-sm font-medium text-slate-900 dark:text-white">
+          <p className="text-sm font-medium text-[#3B3028] dark:text-[#EDE5D8]">
             No personalized roadmap saved yet
           </p>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
+          <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] max-w-md mx-auto">
             Click &ldquo;Generate 5-Week Roadmap&rdquo; above or generate one directly from your
             Skill Gap Analysis.
           </p>
@@ -180,17 +180,17 @@ export function RoadmapPage() {
                   onClick={() => setActiveWeek(w.week_number)}
                   className={`rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
                     w.week_number === activeWeek
-                      ? 'border-[#8B5CF6] bg-[#8B5CF6]/10'
-                      : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#111827] hover:border-purple-500/40'
+                      ? 'border-[#A49B78] bg-[#A49B78]/15 dark:bg-[#A49B78]/20'
+                      : 'border-[#DFD5C5] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#2E2620] hover:border-[#A49B78]/60'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-mono text-xs font-bold text-[#8B5CF6]">
+                    <span className="font-mono text-xs font-bold text-[#A49B78]">
                       Week {w.week_number}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-500">{pct}%</span>
+                    <span className="font-mono text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">{pct}%</span>
                   </div>
-                  <p className="text-xs font-semibold text-slate-900 dark:text-white line-clamp-1">
+                  <p className="text-xs font-semibold text-[#3B3028] dark:text-[#EDE5D8] line-clamp-1">
                     {w.title}
                   </p>
                 </button>
@@ -202,12 +202,12 @@ export function RoadmapPage() {
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8 space-y-5">
                 <Card className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/[0.06] pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD5C5] dark:border-white/10 pb-4">
                     <div>
-                      <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+                      <h2 className="font-display text-xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
                         Week {currentWeek.week_number}: {currentWeek.title}
                       </h2>
-                      <p className="text-xs text-slate-500 mt-1">
+                      <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] mt-1">
                         Objectives: {(currentWeek.objectives ?? []).join(' · ')}
                       </p>
                     </div>
@@ -217,28 +217,28 @@ export function RoadmapPage() {
                   </div>
 
                   {currentWeek.ai_lesson && (
-                    <div className="rounded-xl border border-purple-500/20 bg-purple-500/[0.05] p-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                      <p className="font-semibold text-[#8B5CF6] mb-1">AI Lesson Overview</p>
+                    <div className="rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC] dark:bg-white/[0.04] p-4 text-xs text-[#3B3028] dark:text-[#EDE5D8] leading-relaxed">
+                      <p className="font-semibold text-[#A49B78] mb-1">AI Lesson Overview</p>
                       {currentWeek.ai_lesson}
                     </div>
                   )}
 
                   {currentWeek.daily_classes?.length > 0 && (
                     <div className="space-y-2">
-                      <h3 className="text-xs font-semibold text-slate-900 dark:text-white">
+                      <h3 className="text-xs font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                         Daily Learning Classes
                       </h3>
                       <div className="grid gap-2 sm:grid-cols-2">
                         {currentWeek.daily_classes.map((cls, i) => (
                           <div
                             key={`${cls.day}-${i}`}
-                            className="rounded-xl border border-slate-200 dark:border-white/[0.06] p-3 text-xs"
+                            className="rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] p-3 text-xs"
                           >
-                            <span className="font-mono text-[11px] text-[#22D3EE]">{cls.day}</span>
-                            <p className="font-semibold text-slate-900 dark:text-white mt-0.5">
+                            <span className="font-mono text-[11px] text-[#A49B78]">{cls.day}</span>
+                            <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8] mt-0.5">
                               {cls.title}
                             </p>
-                            <p className="text-slate-500 mt-0.5">{cls.summary}</p>
+                            <p className="text-[#6E6256] dark:text-[#D3C8B8] mt-0.5">{cls.summary}</p>
                           </div>
                         ))}
                       </div>
@@ -246,7 +246,7 @@ export function RoadmapPage() {
                   )}
 
                   <div className="space-y-2.5">
-                    <h3 className="text-xs font-semibold text-slate-900 dark:text-white">
+                    <h3 className="text-xs font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                       Practical Tasks & Exercises
                     </h3>
                     {weekTasks.map((task) => (
@@ -254,30 +254,30 @@ export function RoadmapPage() {
                         key={task.id}
                         type="button"
                         onClick={() => toggleTask(task)}
-                        className="w-full flex items-start gap-3 rounded-xl border border-slate-200/80 dark:border-white/[0.07] bg-slate-50/70 dark:bg-white/[0.02] p-3.5 text-left hover:border-[#8B5CF6]/40 cursor-pointer"
+                        className="w-full flex items-start gap-3 rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/60 dark:bg-white/[0.02] p-3.5 text-left hover:border-[#A49B78] cursor-pointer"
                       >
                         {task.is_completed ? (
-                          <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-5 w-5 text-[#4E7A58] shrink-0 mt-0.5" />
                         ) : (
-                          <Circle className="h-5 w-5 text-slate-400 shrink-0 mt-0.5" />
+                          <Circle className="h-5 w-5 text-[#8A7E70] shrink-0 mt-0.5" />
                         )}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
                             <p
                               className={`text-xs font-medium ${
                                 task.is_completed
-                                  ? 'line-through text-slate-400'
-                                  : 'text-slate-900 dark:text-white'
+                                  ? 'line-through text-[#8A7E70]'
+                                  : 'text-[#3B3028] dark:text-[#EDE5D8]'
                               }`}
                             >
                               {task.title}
                             </p>
-                            <span className="font-mono text-[11px] text-[#22D3EE]">
+                            <span className="font-mono text-[11px] text-[#A49B78]">
                               {task.day_label}
                             </span>
                           </div>
                           {task.practical_exercise && (
-                            <p className="mt-1 text-[11px] text-slate-500 flex items-center gap-1.5">
+                            <p className="mt-1 text-[11px] text-[#6E6256] dark:text-[#D3C8B8] flex items-center gap-1.5">
                               <Code2 className="h-3.5 w-3.5" />
                               {task.practical_exercise}
                             </p>
@@ -291,52 +291,52 @@ export function RoadmapPage() {
 
               <div className="lg:col-span-4 space-y-5">
                 <Card>
-                  <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-[#8B5CF6]" />
+                  <h3 className="font-display text-sm font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-3 flex items-center gap-2">
+                    <BookOpen className="h-4 w-4 text-[#A49B78]" />
                     Topics & Resources
                   </h3>
-                  <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 mb-4">
+                  <ul className="space-y-1.5 text-xs text-[#6E6256] dark:text-[#D3C8B8] mb-4">
                     {(currentWeek.topics ?? []).map((topic) => (
                       <li key={topic}>• {topic}</li>
                     ))}
                   </ul>
-                  <div className="space-y-2 border-t border-slate-200 dark:border-white/[0.06] pt-3">
+                  <div className="space-y-2 border-t border-[#DFD5C5] dark:border-white/10 pt-3">
                     {(currentWeek.resources ?? []).map((res) => (
                       <a
                         key={res.label}
                         href={res.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-white/10 px-3 py-2 text-xs font-medium text-[#3B82F6] hover:bg-blue-500/5"
+                        className="flex items-center justify-between rounded-xl border border-[#DFD5C5] dark:border-white/10 px-3 py-2 text-xs font-medium text-[#3B3028] dark:text-[#EDE5D8] hover:bg-[#F7F3EC] dark:hover:bg-white/5"
                       >
                         <span>{res.label}</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <ExternalLink className="h-3.5 w-3.5 text-[#A49B78]" />
                       </a>
                     ))}
                   </div>
                 </Card>
 
                 <Card>
-                  <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <FolderGit2 className="h-4 w-4 text-[#22D3EE]" />
+                  <h3 className="font-display text-sm font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-2 flex items-center gap-2">
+                    <FolderGit2 className="h-4 w-4 text-[#A49B78]" />
                     Mini Project & Coding
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mb-3">
+                  <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] mb-3">
                     {currentWeek.mini_project}
                   </p>
                   {(currentWeek.coding_assignments ?? []).map((ca) => (
-                    <p key={ca} className="text-[11px] text-slate-500">
+                    <p key={ca} className="text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">
                       • {ca}
                     </p>
                   ))}
                 </Card>
 
                 <Card glow>
-                  <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <ClipboardCheck className="h-4 w-4 text-emerald-400" />
+                  <h3 className="font-display text-sm font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-2 flex items-center gap-2">
+                    <ClipboardCheck className="h-4 w-4 text-[#4E7A58]" />
                     End-of-Week Assessment
                   </h3>
-                  <p className="text-xs text-slate-500 mb-3">
+                  <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8] mb-3">
                     Skills are only marked mastered after passing the weekly assessment.
                   </p>
                   <Link to={`/dashboard/assessments?week=${currentWeek.week_number}`}>

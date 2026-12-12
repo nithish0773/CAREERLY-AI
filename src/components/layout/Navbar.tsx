@@ -16,37 +16,34 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 dark:border-white/[0.08] bg-white/80 dark:bg-[#080B16]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#DFD5C5] dark:border-white/10 bg-[#EDE5D8]/90 dark:bg-[#231D18]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE] shadow-md shadow-purple-500/25 transition-transform group-hover:scale-105">
-            <Sparkles className="h-4.5 w-4.5 text-white" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3B3028] text-[#EDE5D8] shadow-sm transition-transform group-hover:scale-105">
+            <Sparkles className="h-4.5 w-4.5 text-[#A49B78]" />
           </div>
           <div className="flex flex-col">
-            <span className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">
-              CAREERLY <span className="text-[#8B5CF6]">AI</span>
+            <span className="font-display text-base font-bold tracking-tight text-[#3B3028] dark:text-[#EDE5D8] leading-none">
+              CAREERLY <span className="text-[#A49B78]">AI</span>
             </span>
-            <span className="text-[10px] font-medium tracking-wider text-slate-500 dark:text-slate-400 uppercase mt-0.5">
+            <span className="text-[10px] font-medium tracking-wider text-[#6E6256] dark:text-[#A49B78] uppercase mt-0.5">
               Career Readiness
             </span>
           </div>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-white transition-colors"
+              className="text-sm font-medium text-[#6E6256] dark:text-[#D3C8B8] hover:text-[#3B3028] dark:hover:text-white transition-colors"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Actions */}
         <div className="hidden md:flex items-center gap-3">
           <ThemeToggle />
           <Link to="/login">
@@ -62,13 +59,12 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
         <div className="flex md:hidden items-center gap-2">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-white dark:bg-[#2E2620] text-[#3B3028] dark:text-[#EDE5D8]"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -76,15 +72,14 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B16] px-4 py-4 space-y-3">
+        <div className="md:hidden border-t border-[#DFD5C5] dark:border-white/10 bg-white dark:bg-[#2E2620] px-4 py-4 space-y-3">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
+              className="block rounded-lg px-3 py-2 text-sm font-medium text-[#3B3028] dark:text-[#EDE5D8] hover:bg-[#F7F3EC] dark:hover:bg-white/5"
             >
               {item.label}
             </a>

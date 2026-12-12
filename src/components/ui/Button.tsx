@@ -10,17 +10,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', isLoading, children, disabled, ...props }, ref) => {
     const base =
-      'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500/50 disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
+      'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#A49B78]/50 disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
 
     const variants = {
       primary:
-        'bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] text-white shadow-lg shadow-purple-500/20 hover:shadow-purple-500/35 hover:brightness-110 active:scale-[0.98]',
+        'bg-[#A49B78] text-white shadow-sm hover:bg-[#8F8663] active:scale-[0.98]',
       secondary:
-        'bg-slate-900 text-white dark:bg-white/10 dark:text-white hover:bg-slate-800 dark:hover:bg-white/15 border border-slate-200/10',
+        'bg-[#3B3028] text-[#EDE5D8] hover:bg-[#4D3F35] dark:bg-[#EDE5D8] dark:text-[#3B3028]',
       outline:
-        'border border-slate-300 dark:border-white/15 bg-transparent text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5',
+        'border border-[#D5CBB8] dark:border-white/15 bg-white dark:bg-[#2E2620] text-[#3B3028] dark:text-[#EDE5D8] hover:bg-[#F7F3EC] dark:hover:bg-[#382E27]',
       ghost:
-        'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white',
+        'bg-transparent text-[#6E6256] dark:text-[#D3C8B8] hover:bg-[#3B3028]/5 dark:hover:bg-white/5 hover:text-[#3B3028] dark:hover:text-white',
     };
 
     const sizes = {

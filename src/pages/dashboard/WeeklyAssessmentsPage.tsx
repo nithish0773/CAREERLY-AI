@@ -125,10 +125,10 @@ export function WeeklyAssessmentsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             Weekly AI Assessments
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Verify weekly mastery with MCQs, technical, practical, and scenario questions.
           </p>
         </div>
@@ -137,7 +137,7 @@ export function WeeklyAssessmentsPage() {
           <select
             value={selectedWeek}
             onChange={(e) => setSelectedWeek(Number(e.target.value))}
-            className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-3 py-2 text-xs"
+            className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#FFFFFF] dark:bg-[#2E2620] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 text-xs focus:border-[#A49B78] focus:outline-none"
           >
             {[1, 2, 3, 4, 5].map((w) => (
               <option key={w} value={w}>
@@ -155,43 +155,43 @@ export function WeeklyAssessmentsPage() {
       {loading || generating ? (
         <AILoadingPulse label={generating ? 'Generating assessment questions...' : 'Loading assessments...'} />
       ) : !roadmap ? (
-        <Card className="p-8 text-center text-sm text-slate-500">
+        <Card className="p-8 text-center text-sm text-[#6E6256] dark:text-[#D3C8B8]">
           Generate a 5-Week Roadmap first to unlock weekly assessments.
         </Card>
       ) : !assessment ? (
         <Card className="p-8 text-center space-y-2">
-          <ClipboardCheck className="h-8 w-8 text-[#8B5CF6] mx-auto" />
-          <p className="text-sm font-medium text-slate-900 dark:text-white">
+          <ClipboardCheck className="h-8 w-8 text-[#A49B78] mx-auto" />
+          <p className="text-sm font-medium text-[#3B3028] dark:text-[#EDE5D8]">
             No assessment generated for Week {selectedWeek} yet
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">
             Click &ldquo;Generate Assessment&rdquo; above to begin.
           </p>
         </Card>
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
           <Card className="lg:col-span-7">
-            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-4">
+            <h2 className="font-display text-lg font-bold text-[#3B3028] dark:text-[#EDE5D8] mb-4">
               {assessment.title}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-5">
               {assessment.questions.map((q, idx) => (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-slate-200 dark:border-white/10 p-4 space-y-3"
+                  className="rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#8B5CF6]">Q{idx + 1}</span>
+                    <span className="font-mono text-xs text-[#A49B78]">Q{idx + 1}</span>
                     <Badge variant="cyan">{q.type}</Badge>
                   </div>
-                  <p className="text-sm font-medium text-slate-900 dark:text-white">{q.question}</p>
+                  <p className="text-sm font-medium text-[#3B3028] dark:text-[#EDE5D8]">{q.question}</p>
 
                   {q.options && q.options.length > 0 ? (
                     <div className="space-y-2">
                       {q.options.map((opt) => (
                         <label
                           key={opt}
-                          className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer"
+                          className="flex items-center gap-2.5 text-xs text-[#3B3028] dark:text-[#D3C8B8] cursor-pointer"
                         >
                           <input
                             type="radio"
@@ -199,7 +199,7 @@ export function WeeklyAssessmentsPage() {
                             value={opt}
                             checked={answers[q.id] === opt}
                             onChange={(e) => setAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
-                            className="accent-[#8B5CF6]"
+                            className="accent-[#A49B78]"
                           />
                           <span>{opt}</span>
                         </label>
@@ -211,7 +211,7 @@ export function WeeklyAssessmentsPage() {
                       value={answers[q.id] ?? ''}
                       onChange={(e) => setAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
                       placeholder="Write your technical/practical answer..."
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3 text-xs"
+                      className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#FFFFFF] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] p-3 text-xs focus:border-[#A49B78] focus:outline-none"
                     />
                   )}
                 </div>
@@ -223,17 +223,17 @@ export function WeeklyAssessmentsPage() {
           </Card>
 
           <Card className="lg:col-span-5 space-y-4">
-            <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="font-display text-base font-bold text-[#3B3028] dark:text-[#EDE5D8]">
               Latest Evaluation Results
             </h2>
             {!latestAttempt ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">
                 Submit your answers to view AI scores, explanations, and weak areas.
               </p>
             ) : (
               <div className="space-y-4 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold">Overall Score</span>
+                  <span className="font-semibold text-[#3B3028] dark:text-[#EDE5D8]">Overall Score</span>
                   <Badge variant={latestAttempt.score >= 70 ? 'emerald' : 'amber'}>
                     {latestAttempt.score} / 100
                   </Badge>
@@ -242,34 +242,34 @@ export function WeeklyAssessmentsPage() {
                 {(latestAttempt.evaluations ?? []).map((ev, i) => (
                   <div
                     key={`${ev.question_id}-${i}`}
-                    className="rounded-xl border border-slate-200 dark:border-white/10 p-3 space-y-1"
+                    className="rounded-xl border border-[#DFD5C5] dark:border-white/10 p-3 space-y-1"
                   >
-                    <div className="flex justify-between font-semibold">
+                    <div className="flex justify-between font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
                       <span>{ev.question_id}</span>
-                      <span className="text-emerald-400">{ev.score}/100</span>
+                      <span className="text-[#2E5A38] dark:text-emerald-300">{ev.score}/100</span>
                     </div>
-                    <p className="text-slate-600 dark:text-slate-300">
+                    <p className="text-[#6E6256] dark:text-[#D3C8B8]">
                       <strong>Correct:</strong> {ev.correct_answer}
                     </p>
-                    <p className="text-slate-500">{ev.explanation}</p>
+                    <p className="text-[#6E6256] dark:text-[#D3C8B8]">{ev.explanation}</p>
                   </div>
                 ))}
 
                 {latestAttempt.weak_areas?.length > 0 && (
                   <div>
-                    <p className="font-semibold text-amber-400 mb-1">Weak Areas</p>
+                    <p className="font-semibold text-[#7A591B] dark:text-amber-300 mb-1">Weak Areas</p>
                     {latestAttempt.weak_areas.map((w) => (
-                      <p key={w}>• {w}</p>
+                      <p key={w} className="text-[#6E6256] dark:text-[#D3C8B8]">• {w}</p>
                     ))}
                   </div>
                 )}
 
                 {latestAttempt.suggestions?.length > 0 && (
                   <div>
-                    <p className="font-semibold text-[#22D3EE] mb-1">Suggestions</p>
+                    <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-1">Suggestions</p>
                     {latestAttempt.suggestions.map((s) => (
-                      <p key={s} className="flex items-start gap-1.5">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#22D3EE] shrink-0 mt-0.5" />
+                      <p key={s} className="flex items-start gap-1.5 text-[#6E6256] dark:text-[#D3C8B8]">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#A49B78] shrink-0 mt-0.5" />
                         <span>{s}</span>
                       </p>
                     ))}

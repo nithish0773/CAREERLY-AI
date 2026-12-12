@@ -21,11 +21,11 @@ import {
 } from '../../data/mockDashboardData';
 
 const SKILL_SPLIT = [
-  { name: 'Verified Skills', value: SAMPLE_STUDENT.verifiedSkills, color: '#22D3EE' },
+  { name: 'Verified Skills', value: SAMPLE_STUDENT.verifiedSkills, color: '#A49B78' },
   {
     name: 'Pending Verification',
     value: SAMPLE_STUDENT.totalSkills - SAMPLE_STUDENT.verifiedSkills,
-    color: '#8B5CF6',
+    color: '#3B3028',
   },
 ];
 
@@ -41,12 +41,12 @@ export function ProgressTrackerPage() {
     <div className="space-y-6">
       <div>
         <div className="flex items-center gap-2.5 mb-1">
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             Career Progress Tracker
           </h1>
           <Badge variant="amber">Sample Analytics Preview</Badge>
         </div>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
           Consolidated view of verified skills, project verification status, interview scores, and
           overall readiness.
         </p>
@@ -56,37 +56,37 @@ export function ProgressTrackerPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-slate-500 dark:text-slate-400">Overall Readiness</span>
-            <TrendingUp className="h-4 w-4 text-[#8B5CF6]" />
+            <span className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">Overall Readiness</span>
+            <TrendingUp className="h-4 w-4 text-[#A49B78]" />
           </div>
-          <p className="font-display text-3xl font-bold text-[#8B5CF6]">
+          <p className="font-display text-3xl font-bold text-[#A49B78]">
             {SAMPLE_STUDENT.careerReadinessScore}%
           </p>
         </Card>
         <Card>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-slate-500 dark:text-slate-400">Skills Verified</span>
-            <Award className="h-4 w-4 text-[#22D3EE]" />
+            <span className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">Skills Verified</span>
+            <Award className="h-4 w-4 text-[#3B3028] dark:text-[#EDE5D8]" />
           </div>
-          <p className="font-display text-3xl font-bold text-[#22D3EE]">
+          <p className="font-display text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             {SAMPLE_STUDENT.verifiedSkills} / {SAMPLE_STUDENT.totalSkills}
           </p>
         </Card>
         <Card>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-slate-500 dark:text-slate-400">Projects Verified</span>
-            <FolderGit2 className="h-4 w-4 text-emerald-400" />
+            <span className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">Projects Verified</span>
+            <FolderGit2 className="h-4 w-4 text-[#4E7A58]" />
           </div>
-          <p className="font-display text-3xl font-bold text-emerald-400">
+          <p className="font-display text-3xl font-bold text-[#4E7A58]">
             {SAMPLE_STUDENT.completedProjects} / {SAMPLE_STUDENT.totalProjects}
           </p>
         </Card>
         <Card>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-slate-500 dark:text-slate-400">Interview Avg</span>
-            <CheckCircle2 className="h-4 w-4 text-[#3B82F6]" />
+            <span className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">Interview Avg</span>
+            <CheckCircle2 className="h-4 w-4 text-[#A49B78]" />
           </div>
-          <p className="font-display text-3xl font-bold text-[#3B82F6]">
+          <p className="font-display text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
             {SAMPLE_STUDENT.interviewPerformance}%
           </p>
         </Card>
@@ -95,21 +95,21 @@ export function ProgressTrackerPage() {
       {/* Charts */}
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-7">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-4">
+          <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-4">
             Learning & Readiness Progression
           </h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={LEARNING_PROGRESS_SERIES}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
-                <XAxis dataKey="week" stroke="#94a3b8" fontSize={12} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} domain={[0, 100]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(164,155,120,0.22)" />
+                <XAxis dataKey="week" stroke="#8A7E70" fontSize={12} tickLine={false} />
+                <YAxis stroke="#8A7E70" fontSize={12} tickLine={false} domain={[0, 100]} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#111827',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#3B3028',
+                    border: '1px solid rgba(223,213,197,0.25)',
                     borderRadius: '12px',
-                    color: '#f8fafc',
+                    color: '#EDE5D8',
                     fontSize: '12px',
                   }}
                 />
@@ -117,9 +117,9 @@ export function ProgressTrackerPage() {
                   type="monotone"
                   dataKey="readiness"
                   name="Readiness %"
-                  stroke="#8B5CF6"
-                  fill="#8B5CF6"
-                  fillOpacity={0.2}
+                  stroke="#A49B78"
+                  fill="#A49B78"
+                  fillOpacity={0.22}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -127,7 +127,7 @@ export function ProgressTrackerPage() {
         </Card>
 
         <Card className="lg:col-span-5">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-4">
+          <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-4">
             Skills Verified vs Pending
           </h2>
           <div className="h-52 w-full">
@@ -147,10 +147,10 @@ export function ProgressTrackerPage() {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#111827',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#3B3028',
+                    border: '1px solid rgba(223,213,197,0.25)',
                     borderRadius: '12px',
-                    color: '#f8fafc',
+                    color: '#EDE5D8',
                     fontSize: '12px',
                   }}
                 />
@@ -164,7 +164,7 @@ export function ProgressTrackerPage() {
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="text-slate-600 dark:text-slate-300">
+                <span className="text-[#6E6256] dark:text-[#D3C8B8]">
                   {item.name} ({item.value})
                 </span>
               </div>
@@ -174,25 +174,25 @@ export function ProgressTrackerPage() {
       </div>
 
       <Card>
-        <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-4">
+        <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-4">
           Mock Interview Score Trend
         </h2>
         <div className="h-60 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={INTERVIEW_TREND}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
-              <XAxis dataKey="session" stroke="#94a3b8" fontSize={12} tickLine={false} />
-              <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} domain={[0, 100]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(164,155,120,0.22)" />
+              <XAxis dataKey="session" stroke="#8A7E70" fontSize={12} tickLine={false} />
+              <YAxis stroke="#8A7E70" fontSize={12} tickLine={false} domain={[0, 100]} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#111827',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  backgroundColor: '#3B3028',
+                  border: '1px solid rgba(223,213,197,0.25)',
                   borderRadius: '12px',
-                  color: '#f8fafc',
+                  color: '#EDE5D8',
                   fontSize: '12px',
                 }}
               />
-              <Bar dataKey="score" name="Score / 100" fill="#22D3EE" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="score" name="Score / 100" fill="#A49B78" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

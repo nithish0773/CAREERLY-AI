@@ -12,11 +12,11 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       className={cn(
-        'inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer',
+        'inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-white dark:bg-[#2E2620] text-[#3B3028] dark:text-[#EDE5D8] hover:bg-[#F7F3EC] dark:hover:bg-[#382E27] transition-colors cursor-pointer',
         className
       )}
     >
-      {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4 text-purple-600" />}
+      {theme === 'dark' ? <Sun className="h-4 w-4 text-[#A49B78]" /> : <Moon className="h-4 w-4 text-[#3B3028]" />}
     </button>
   );
 }

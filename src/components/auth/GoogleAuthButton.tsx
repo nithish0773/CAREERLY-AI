@@ -10,17 +10,17 @@ export function GoogleAuthButton({ onClick, isLoading, disabled }: GoogleAuthBut
   return (
     <div className="mt-5 space-y-4">
       <div className="relative flex items-center">
-        <div className="flex-grow border-t border-slate-200 dark:border-white/10" />
-        <span className="mx-3 shrink-0 text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
+        <div className="flex-grow border-t border-[#DFD5C5] dark:border-white/10" />
+        <span className="mx-3 shrink-0 text-[11px] font-medium uppercase tracking-wider text-[#8A7E70]">
           OR
         </span>
-        <div className="flex-grow border-t border-slate-200 dark:border-white/10" />
+        <div className="flex-grow border-t border-[#DFD5C5] dark:border-white/10" />
       </div>
 
       <Button
         type="button"
         variant="outline"
-        className="w-full bg-white dark:bg-[#080B16] hover:bg-slate-50 dark:hover:bg-white/[0.04]"
+        className="w-full bg-white dark:bg-[#231D18] hover:bg-[#F7F3EC] dark:hover:bg-[#382E27]"
         onClick={onClick}
         isLoading={isLoading}
         disabled={disabled}

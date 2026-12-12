@@ -110,18 +110,18 @@ export function AdminAnnouncementsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
           Announcements & Notifications
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
           Publish or schedule platform announcements and dispatch notifications to students.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-5">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <Megaphone className="h-4.5 w-4.5 text-emerald-400" />
+          <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] mb-4 flex items-center gap-2">
+            <Megaphone className="h-4.5 w-4.5 text-[#A49B78]" />
             New Announcement
           </h2>
           <form onSubmit={handleCreate} className="space-y-3 text-xs">
@@ -130,7 +130,7 @@ export function AdminAnnouncementsPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Announcement title"
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3.5 py-2.5"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3.5 py-2.5 focus:border-[#A49B78] focus:outline-none"
             />
             <textarea
               required
@@ -138,13 +138,13 @@ export function AdminAnnouncementsPage() {
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Write announcement message..."
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] p-3.5"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] p-3.5 focus:border-[#A49B78] focus:outline-none"
             />
             <div className="grid grid-cols-2 gap-2">
               <select
                 value={audience}
                 onChange={(e) => setAudience(e.target.value as typeof audience)}
-                className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               >
                 <option value="all">All Users</option>
                 <option value="students">Students Only</option>
@@ -153,7 +153,7 @@ export function AdminAnnouncementsPage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as typeof status)}
-                className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               >
                 <option value="published">Publish Now</option>
                 <option value="scheduled">Schedule</option>
@@ -165,14 +165,14 @@ export function AdminAnnouncementsPage() {
                 type="datetime-local"
                 value={scheduledFor}
                 onChange={(e) => setScheduledFor(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+                className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
               />
             )}
             <input
               value={targetUserId}
               onChange={(e) => setTargetUserId(e.target.value)}
               placeholder="Optional target User UUID (leave blank to broadcast)"
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#080B16] px-3 py-2"
+              className="w-full rounded-xl border border-[#DFD5C5] dark:border-white/15 bg-[#F7F3EC] dark:bg-[#231D18] text-[#3B3028] dark:text-[#EDE5D8] px-3 py-2 focus:border-[#A49B78] focus:outline-none"
             />
             <Button type="submit" className="w-full" isLoading={submitting}>
               <Send className="h-3.5 w-3.5" />
@@ -183,30 +183,30 @@ export function AdminAnnouncementsPage() {
 
         <div className="lg:col-span-7 space-y-6">
           <Card className="space-y-3">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
               Announcements ({announcements.length})
             </h2>
             {announcements.length === 0 ? (
-              <p className="text-xs text-slate-500">No announcements created yet.</p>
+              <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">No announcements created yet.</p>
             ) : (
               announcements.map((a) => (
                 <div
                   key={a.id}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 dark:border-white/10 p-3.5 text-xs"
+                  className="flex items-start justify-between gap-3 rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] p-3.5 text-xs"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="font-semibold text-slate-900 dark:text-white">{a.title}</span>
+                      <span className="font-semibold text-[#3B3028] dark:text-[#EDE5D8]">{a.title}</span>
                       <Badge variant={a.status === 'published' ? 'emerald' : 'amber'}>
                         {a.status}
                       </Badge>
                     </div>
-                    <p className="text-slate-600 dark:text-slate-400">{a.body}</p>
+                    <p className="text-[#6E6256] dark:text-[#D3C8B8]">{a.body}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleDelete(a.id)}
-                    className="text-rose-400 hover:text-rose-300 cursor-pointer"
+                    className="text-[#8F3232] hover:opacity-80 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -216,21 +216,21 @@ export function AdminAnnouncementsPage() {
           </Card>
 
           <Card className="space-y-3">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <Bell className="h-4 w-4 text-emerald-400" />
+            <h2 className="font-display text-base font-semibold text-[#3B3028] dark:text-[#EDE5D8] flex items-center gap-2">
+              <Bell className="h-4 w-4 text-[#A49B78]" />
               Notification History ({notifications.length})
             </h2>
             {notifications.length === 0 ? (
-              <p className="text-xs text-slate-500">No notifications dispatched yet.</p>
+              <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">No notifications dispatched yet.</p>
             ) : (
               <div className="space-y-2 max-h-56 overflow-y-auto">
                 {notifications.map((n) => (
                   <div
                     key={n.id}
-                    className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-white/[0.02] px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-xl bg-[#F7F3EC] dark:bg-white/[0.04] px-3 py-2 text-xs"
                   >
-                    <span className="font-medium truncate">{n.title}</span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-medium text-[#3B3028] dark:text-[#EDE5D8] truncate">{n.title}</span>
+                    <span className="font-mono text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">
                       {n.user_id ? `User ${n.user_id.slice(0, 6)}` : 'Broadcast'}
                     </span>
                   </div>
