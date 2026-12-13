@@ -17,13 +17,13 @@ import {
   MessageSquareCode,
   ScrollText,
   Settings,
-  ShieldCheck,
   Sliders,
   Users,
   X,
 } from 'lucide-react';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Badge } from '../ui/Badge';
+import { BrandLogo } from '../common/BrandLogo';
 import { useAuth } from '../../hooks/useAuth';
 import { cn } from '../../utils/cn';
 
@@ -57,15 +57,10 @@ export function AdminLayout() {
   const SidebarBody = (
     <div className="flex h-full flex-col bg-[#3B3028] text-[#EDE5D8] border-r border-[#DFD5C5]/20">
       <div className="flex h-16 items-center gap-2.5 border-b border-white/10 px-4">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#A49B78]/25 border border-[#A49B78]/50 text-[#EDE5D8]">
-          <ShieldCheck className="h-4.5 w-4.5" />
-        </div>
-        <div className="min-w-0">
-          <p className="font-display text-sm font-bold text-white truncate">CAREERLY AI</p>
-          <p className="text-[10px] font-medium text-[#D3C8B8] uppercase tracking-wider">
-            Admin Control
-          </p>
-        </div>
+        <BrandLogo size="sm" />
+        <p className="text-[10px] font-medium text-[#D3C8B8] uppercase tracking-wider truncate">
+          Admin Control
+        </p>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">

@@ -18,7 +18,6 @@ import {
   LogOut,
   Menu,
   MessageSquareCode,
-  Sparkles,
   Target,
   UserCircle2,
   Video,
@@ -26,6 +25,7 @@ import {
 } from 'lucide-react';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Badge } from '../ui/Badge';
+import { BrandLogo } from '../common/BrandLogo';
 import { cn } from '../../utils/cn';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -77,14 +77,15 @@ export function DashboardLayout() {
   const SidebarContent = (
     <div className="flex h-full flex-col bg-white dark:bg-[#2E2620]">
       <div className="flex h-16 items-center justify-between border-b border-[#DFD5C5] dark:border-white/10 px-4">
-        <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#3B3028]">
-            <Sparkles className="h-4 w-4 text-[#A49B78]" />
-          </div>
-          {!collapsed && (
-            <span className="font-display text-base font-bold tracking-tight text-[#3B3028] dark:text-[#EDE5D8] whitespace-nowrap">
-              CAREERLY <span className="text-[#A49B78]">AI</span>
-            </span>
+        <Link to="/" className="flex items-center overflow-hidden">
+          {collapsed ? (
+            <img
+              src="/careerly-icon.png"
+              alt="CAREERLY-AI"
+              className="h-8 w-8 rounded-full object-contain shrink-0"
+            />
+          ) : (
+            <BrandLogo size="sm" />
           )}
         </Link>
         <button

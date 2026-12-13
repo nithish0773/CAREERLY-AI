@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { AlertCircle, ArrowRight, Mail } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { ThemeToggle } from '../../components/ui/ThemeToggle';
+import { BrandLogo } from '../../components/common/BrandLogo';
 import { useAuth } from '../../hooks/useAuth';
 import { useFeatureFlags } from '../../context/FeatureFlagContext';
 import { GoogleAuthButton } from '../../components/auth/GoogleAuthButton';
@@ -73,13 +74,8 @@ export function LoginPage() {
 
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B3028] shadow-sm">
-              <Sparkles className="h-5 w-5 text-[#A49B78]" />
-            </div>
-            <span className="font-display text-xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
-              CAREERLY <span className="text-[#A49B78]">AI</span>
-            </span>
+          <Link to="/" className="inline-flex items-center">
+            <BrandLogo size="lg" />
           </Link>
           <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8]">
             Sign in to access your career preparation dashboard

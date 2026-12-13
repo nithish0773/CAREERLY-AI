@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { Camera, CameraOff, Info, Mic, Send, ShieldCheck, Square } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Camera, CameraOff, Info, Lock, Mic, Send, ShieldCheck, Square } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../context/ToastContext';
+import { supabase } from '../../lib/supabase';
 import { invokeCareerAi } from '../../utils/careerAiClient';
 import type { InterviewQuestionRow, MockInterviewRow } from '../../types/database';
 
 export function LiveCameraInterviewPage() {
-  const { profile } = useAuth();
+  const { user, profile } = useAuth();
   const { showToast } = useToast();
+
+  const [roadmapCompleted, setRoadmapCompleted] = useState<boolean | null>(null);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -35,8 +39,38 @@ export function LiveCameraInterviewPage() {
   };
 
   useEffect(() => {
+    if (supabase && user) {
+      supabase
+        .from('learning_roadmaps')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('is_completed', true)
+        .limit(1)
+        .maybeSingle()
+        .then(({ data }) => setRoadmapCompleted(Boolean(data)));
+    }
     return () => stopMediaTracks();
-  }, []);
+  }, [user]);
+
+  if (roadmapCompleted === false) {
+    return (
+      <Card className="p-8 text-center space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7F3EC] dark:bg-[#382E27] border border-[#DFD5C5] dark:border-white/10">
+          <Lock className="h-6 w-6 text-[#A49B78]" />
+        </div>
+        <h2 className="font-display text-xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
+          Live Camera Interview Locked
+        </h2>
+        <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8] max-w-md mx-auto">
+          Complete all 5 weeks and all 5 weekly assessments in your roadmap to unlock Live Camera
+          Mock Interviews.
+        </p>
+        <Link to="/dashboard/roadmap">
+          <Button size="sm">Go to 5-Week Roadmap</Button>
+        </Link>
+      </Card>
+    );
+  }
 
   const handleApproveAndStart = async () => {
     setCameraError('');

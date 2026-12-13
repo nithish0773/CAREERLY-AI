@@ -1,12 +1,13 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, ChevronRight, History, Send, Sparkles, Video } from 'lucide-react';
+import { Bot, ChevronRight, History, Lock, Send, Sparkles, Video } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { AILoadingPulse } from '../../components/ui/LoadingSkeleton';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../context/ToastContext';
+import { supabase } from '../../lib/supabase';
 import { invokeCareerAi } from '../../utils/careerAiClient';
 import type { InterviewQuestionRow, MockInterviewRow } from '../../types/database';
 
@@ -29,9 +30,10 @@ interface EvaluatedAnswer {
 }
 
 export function MockInterviewPage() {
-  const { profile } = useAuth();
+  const { user, profile } = useAuth();
   const { showToast } = useToast();
 
+  const [roadmapCompleted, setRoadmapCompleted] = useState<boolean | null>(null);
   const [category, setCategory] = useState<string>('technical');
   const [interview, setInterview] = useState<MockInterviewRow | null>(null);
   const [questions, setQuestions] = useState<InterviewQuestionRow[]>([]);
@@ -40,6 +42,40 @@ export function MockInterviewPage() {
   const [evaluation, setEvaluation] = useState<EvaluatedAnswer | null>(null);
   const [starting, setStarting] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
+
+  useEffect(() => {
+    if (!supabase || !user) return;
+    supabase
+      .from('learning_roadmaps')
+      .select('id')
+      .eq('user_id', user.id)
+      .eq('is_completed', true)
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        setRoadmapCompleted(Boolean(data));
+      });
+  }, [user]);
+
+  if (roadmapCompleted === false) {
+    return (
+      <Card className="p-8 text-center space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7F3EC] dark:bg-[#382E27] border border-[#DFD5C5] dark:border-white/10">
+          <Lock className="h-6 w-6 text-[#A49B78]" />
+        </div>
+        <h2 className="font-display text-xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
+          AI Mock Interview Locked
+        </h2>
+        <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8] max-w-md mx-auto">
+          Complete all 5 weeks and all 5 weekly assessments in your personalized roadmap to unlock
+          tailored AI Mock Interviews.
+        </p>
+        <Link to="/dashboard/roadmap">
+          <Button size="sm">Go to 5-Week Roadmap</Button>
+        </Link>
+      </Card>
+    );
+  }
 
   const handleStart = async () => {
     setStarting(true);

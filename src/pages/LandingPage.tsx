@@ -112,9 +112,16 @@ export function LandingPage() {
               className="grid gap-12 lg:grid-cols-12 items-center"
             >
               <div className="lg:col-span-7 space-y-6">
-                <Badge variant="purple" className="px-3.5 py-1 text-xs">
-                  Your Skills. Your Roadmap. Your Future.
-                </Badge>
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src="/careerly-home-logo.png"
+                    alt="CAREERLY-AI"
+                    className="h-14 w-14 sm:h-16 sm:w-16 object-contain shrink-0 select-none"
+                  />
+                  <Badge variant="purple" className="px-3.5 py-1 text-xs">
+                    Your Skills. Your Roadmap. Your Future.
+                  </Badge>
+                </div>
 
                 <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl leading-[1.06] text-[#3B3028] dark:text-[#EDE5D8]">
                   Your Career. Your Future. Powered by AI.

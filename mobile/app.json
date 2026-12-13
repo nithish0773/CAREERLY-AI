@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "CAREERLY-AI",
+    "slug": "careerly-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/careerly-icon.png",
+    "userInterfaceStyle": "light",
+    "androidStatusBar": {
+      "barStyle": "dark-content",
+      "backgroundColor": "#EDE5D8",
+      "translucent": false
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.careerlyai.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#EDE5D8",
+        "foregroundImage": "./assets/careerly-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/careerly-icon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/careerly-splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#EDE5D8",
+          "imageWidth": 260
+        }
+      ],
+      "expo-sharing"
+    ],
+    "scheme": "careerlyai",
+    "extra": {
+      "eas": {
+        "projectId": "fd20392a-ff87-4319-bdab-39a0f151b433"
+      }
+    }
+  }
+}

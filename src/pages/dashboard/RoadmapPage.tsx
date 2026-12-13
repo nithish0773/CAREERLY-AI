@@ -8,6 +8,7 @@ import {
   Code2,
   ExternalLink,
   FolderGit2,
+  Lock,
   Sparkles,
 } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
@@ -29,6 +30,7 @@ export function RoadmapPage() {
   const [weeks, setWeeks] = useState<RoadmapWeekRow[]>([]);
   const [tasks, setTasks] = useState<RoadmapTaskRow[]>([]);
   const [activeWeek, setActiveWeek] = useState(1);
+  const [selectedClassIdx, setSelectedClassIdx] = useState<number | null>(0);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
 
@@ -63,6 +65,7 @@ export function RoadmapPage() {
       ]);
       setWeeks((wkRes.data as RoadmapWeekRow[]) ?? []);
       setTasks((tkRes.data as RoadmapTaskRow[]) ?? []);
+      setActiveWeek(roadmapRow.is_completed ? 1 : (roadmapRow.unlocked_week ?? 1));
     }
     setLoading(false);
   }, [user]);
@@ -89,23 +92,26 @@ export function RoadmapPage() {
   };
 
   const toggleTask = async (task: RoadmapTaskRow) => {
-    if (!supabase || !user) return;
+    if (!supabase || !user || !roadmap) return;
+    const weekLocked = !roadmap.is_completed && task.week_number !== (roadmap.unlocked_week ?? 1);
+    if (weekLocked) {
+      showToast(`Week ${task.week_number} is locked. Work on Week ${roadmap.unlocked_week ?? 1}.`, 'error');
+      return;
+    }
+
     const nextCompleted = !task.is_completed;
     setTasks((prev) =>
       prev.map((t) => (t.id === task.id ? { ...t, is_completed: nextCompleted } : t))
     );
 
-    const { error } = await supabase
-      .from('roadmap_tasks')
-      .update({
-        is_completed: nextCompleted,
-        completed_at: nextCompleted ? new Date().toISOString() : null,
-      })
-      .eq('id', task.id)
-      .eq('user_id', user.id);
-
-    if (error) {
-      showToast(error.message, 'error');
+    try {
+      await invokeCareerAi({
+        action: 'toggle_roadmap_task',
+        taskId: task.id,
+        isCompleted: nextCompleted,
+      });
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not update task.', 'error');
       await loadRoadmap();
     }
   };
@@ -173,22 +179,35 @@ export function RoadmapPage() {
               const wt = tasks.filter((t) => t.week_number === w.week_number);
               const done = wt.filter((t) => t.is_completed).length;
               const pct = wt.length > 0 ? Math.round((done / wt.length) * 100) : 0;
+              const unlockedWeek = roadmap.unlocked_week ?? 1;
+              const isAllDone = Boolean(roadmap.is_completed);
+              const isWeekCompleted = roadmap.completed_weeks?.includes(w.week_number) ?? false;
+              const isLocked = !isAllDone && w.week_number !== unlockedWeek;
               return (
                 <button
                   key={w.id}
                   type="button"
-                  onClick={() => setActiveWeek(w.week_number)}
-                  className={`rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
-                    w.week_number === activeWeek
-                      ? 'border-[#A49B78] bg-[#A49B78]/15 dark:bg-[#A49B78]/20'
-                      : 'border-[#DFD5C5] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#2E2620] hover:border-[#A49B78]/60'
+                  disabled={isLocked}
+                  onClick={() => {
+                    setActiveWeek(w.week_number);
+                    setSelectedClassIdx(0);
+                  }}
+                  className={`rounded-2xl border p-3.5 text-left transition-all ${
+                    isLocked
+                      ? 'border-[#DFD5C5]/60 dark:border-white/5 bg-[#F7F3EC]/60 dark:bg-[#231D18] opacity-60 cursor-not-allowed'
+                      : w.week_number === activeWeek
+                        ? 'border-[#A49B78] bg-[#A49B78]/15 dark:bg-[#A49B78]/20 cursor-pointer'
+                        : 'border-[#DFD5C5] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#2E2620] hover:border-[#A49B78]/60 cursor-pointer'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-mono text-xs font-bold text-[#A49B78]">
+                    <span className="font-mono text-xs font-bold text-[#A49B78] inline-flex items-center gap-1">
+                      {isLocked && <Lock className="h-3 w-3" />}
                       Week {w.week_number}
                     </span>
-                    <span className="font-mono text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">{pct}%</span>
+                    <span className="font-mono text-[11px] text-[#6E6256] dark:text-[#D3C8B8]">
+                      {isWeekCompleted ? 'Done' : isLocked ? 'Locked' : `${pct}%`}
+                    </span>
                   </div>
                   <p className="text-xs font-semibold text-[#3B3028] dark:text-[#EDE5D8] line-clamp-1">
                     {w.title}
@@ -224,24 +243,94 @@ export function RoadmapPage() {
                   )}
 
                   {currentWeek.daily_classes?.length > 0 && (
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       <h3 className="text-xs font-semibold text-[#3B3028] dark:text-[#EDE5D8]">
-                        Daily Learning Classes
+                        Daily Learning Classes (Click a class to open lesson materials)
                       </h3>
                       <div className="grid gap-2 sm:grid-cols-2">
                         {currentWeek.daily_classes.map((cls, i) => (
-                          <div
+                          <button
                             key={`${cls.day}-${i}`}
-                            className="rounded-xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] p-3 text-xs"
+                            type="button"
+                            onClick={() => setSelectedClassIdx(i)}
+                            className={`rounded-xl border p-3 text-xs text-left transition-all cursor-pointer ${
+                              selectedClassIdx === i
+                                ? 'border-[#A49B78] bg-[#A49B78]/15 dark:bg-[#A49B78]/20'
+                                : 'border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC]/50 dark:bg-white/[0.02] hover:border-[#A49B78]/60'
+                            }`}
                           >
                             <span className="font-mono text-[11px] text-[#A49B78]">{cls.day}</span>
                             <p className="font-semibold text-[#3B3028] dark:text-[#EDE5D8] mt-0.5">
                               {cls.title}
                             </p>
-                            <p className="text-[#6E6256] dark:text-[#D3C8B8] mt-0.5">{cls.summary}</p>
-                          </div>
+                            <p className="text-[#6E6256] dark:text-[#D3C8B8] mt-0.5 line-clamp-2">
+                              {cls.summary}
+                            </p>
+                          </button>
                         ))}
                       </div>
+
+                      {selectedClassIdx !== null && currentWeek.daily_classes[selectedClassIdx] && (
+                        <div className="rounded-xl border border-[#A49B78]/40 bg-[#F7F3EC] dark:bg-[#231D18] p-4 space-y-2.5 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono font-bold text-[#A49B78]">
+                              {currentWeek.daily_classes[selectedClassIdx].day} — Lesson Details
+                            </span>
+                            <Badge variant="neutral">Read & Practice</Badge>
+                          </div>
+                          <h4 className="font-display text-sm font-bold text-[#3B3028] dark:text-[#EDE5D8]">
+                            {currentWeek.daily_classes[selectedClassIdx].title}
+                          </h4>
+                          <p className="text-[#3B3028] dark:text-[#EDE5D8] leading-relaxed">
+                            {currentWeek.daily_classes[selectedClassIdx].explanation ||
+                              currentWeek.daily_classes[selectedClassIdx].summary}
+                          </p>
+                          {(currentWeek.daily_classes[selectedClassIdx].materials ?? []).length > 0 && (
+                            <div>
+                              <p className="font-semibold text-[#A49B78]">Learning Materials:</p>
+                              <ul className="list-disc pl-4 text-[#6E6256] dark:text-[#D3C8B8]">
+                                {currentWeek.daily_classes[selectedClassIdx].materials?.map((m, idx) => (
+                                  <li key={idx}>{m}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {(currentWeek.daily_classes[selectedClassIdx].examples ?? []).length > 0 && (
+                            <div>
+                              <p className="font-semibold text-[#A49B78]">Relevant Examples:</p>
+                              <ul className="list-disc pl-4 text-[#6E6256] dark:text-[#D3C8B8]">
+                                {currentWeek.daily_classes[selectedClassIdx].examples?.map((ex, idx) => (
+                                  <li key={idx}>{ex}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {currentWeek.daily_classes[selectedClassIdx].exercise && (
+                            <div>
+                              <p className="font-semibold text-[#A49B78]">Practical Exercise:</p>
+                              <p className="text-[#6E6256] dark:text-[#D3C8B8]">
+                                {currentWeek.daily_classes[selectedClassIdx].exercise}
+                              </p>
+                            </div>
+                          )}
+                          {(currentWeek.daily_classes[selectedClassIdx].resources ?? []).length > 0 && (
+                            <div className="flex flex-wrap gap-2 pt-1">
+                              {currentWeek.daily_classes[selectedClassIdx].resources?.map((r, idx) => (
+                                <a
+                                  key={idx}
+                                  href={r.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-[#DFD5C5] dark:border-white/10 px-2.5 py-1 text-[11px] font-medium text-[#3B3028] dark:text-[#EDE5D8] hover:border-[#A49B78]"
+                                >
+                                  {r.label}
+                                  <ExternalLink className="h-3 w-3" />
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
 

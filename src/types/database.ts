@@ -153,7 +153,16 @@ export interface RoadmapWeekRow {
   week_number: number;
   title: string;
   objectives: string[];
-  daily_classes: Array<{ day: string; title: string; summary: string }>;
+  daily_classes: Array<{
+    day: string;
+    title: string;
+    summary: string;
+    explanation?: string;
+    materials?: string[];
+    examples?: string[];
+    exercise?: string;
+    resources?: Array<{ label: string; url: string }>;
+  }>;
   ai_lesson: string;
   topics: string[];
   coding_assignments: string[];
@@ -272,6 +281,10 @@ export interface LearningRoadmapRow {
   title: string;
   total_weeks: number;
   status: 'active' | 'completed' | 'archived';
+  unlocked_week?: number;
+  completed_weeks?: number[];
+  is_completed?: boolean;
+  completed_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -370,6 +383,8 @@ export interface CareerProgressRow {
   id: string;
   user_id: string;
   career_readiness_score: number;
+  previous_readiness_score?: number;
+  readiness_history?: Array<{ date: string; score: number; label: string }>;
   resume_score: number;
   total_skills: number;
   verified_skills_count: number;
@@ -377,6 +392,19 @@ export interface CareerProgressRow {
   interview_avg_score: number;
   created_at: string;
   updated_at: string;
+}
+
+export interface CertificateRow {
+  id: string;
+  user_id: string;
+  roadmap_id: string | null;
+  certificate_code: string;
+  student_name: string;
+  course_title: string;
+  readiness_score: number;
+  issued_at: string;
+  metadata: Record<string, unknown>;
+  created_at: string;
 }
 
 export interface Database {

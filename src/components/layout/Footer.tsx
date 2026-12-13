@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, Code2, ShieldCheck } from 'lucide-react';
+import { Code2, ShieldCheck } from 'lucide-react';
+import { BrandLogo } from '../common/BrandLogo';
 
 export function Footer() {
   return (
@@ -7,13 +8,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3B3028]">
-                <Sparkles className="h-4 w-4 text-[#A49B78]" />
-              </div>
-              <span className="font-display text-base font-bold text-[#3B3028] dark:text-[#EDE5D8]">
-                CAREERLY <span className="text-[#A49B78]">AI</span>
-              </span>
+            <div className="flex items-center">
+              <BrandLogo size="md" />
             </div>
             <p className="text-sm text-[#6E6256] dark:text-[#D3C8B8] max-w-md">
               AI-Powered Personalized Career Preparation and Interview Readiness System.

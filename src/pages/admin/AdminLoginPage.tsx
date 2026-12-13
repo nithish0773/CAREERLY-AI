@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowRight, Mail, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowRight, Mail } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { PasswordInput } from '../../components/ui/PasswordInput';
+import { BrandLogo } from '../../components/common/BrandLogo';
 import { useAuth } from '../../hooks/useAuth';
 
 export function AdminLoginPage() {
@@ -52,11 +53,11 @@ export function AdminLoginPage() {
 
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3B3028] shadow-sm">
-            <ShieldCheck className="h-6 w-6 text-[#A49B78]" />
+          <div className="flex justify-center">
+            <BrandLogo size="lg" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
-            CAREERLY <span className="text-[#A49B78]">AI</span> Admin
+          <h1 className="font-display text-xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
+            Admin Console
           </h1>
           <p className="text-xs text-[#6E6256] dark:text-[#D3C8B8]">
             Restricted administrator console · Role-verified via Supabase PostgreSQL

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, Sparkles, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { ThemeToggle } from '../ui/ThemeToggle';
 
@@ -18,18 +18,12 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#DFD5C5] dark:border-white/10 bg-[#EDE5D8]/90 dark:bg-[#231D18]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3B3028] text-[#EDE5D8] shadow-sm transition-transform group-hover:scale-105">
-            <Sparkles className="h-4.5 w-4.5 text-[#A49B78]" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-display text-base font-bold tracking-tight text-[#3B3028] dark:text-[#EDE5D8] leading-none">
-              CAREERLY <span className="text-[#A49B78]">AI</span>
-            </span>
-            <span className="text-[10px] font-medium tracking-wider text-[#6E6256] dark:text-[#A49B78] uppercase mt-0.5">
-              Career Readiness
-            </span>
-          </div>
+        <Link to="/" className="flex items-center group">
+          <img
+            src="/careerly-navbar-logo.png"
+            alt="CAREERLY-AI"
+            className="h-8 sm:h-9 w-auto object-contain select-none transition-transform group-hover:scale-[1.02]"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-7">
