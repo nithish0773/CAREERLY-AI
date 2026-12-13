@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Download } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { ThemeToggle } from '../ui/ThemeToggle';
 
@@ -40,6 +40,12 @@ export function Navbar() {
 
         <div className="hidden md:flex items-center gap-3">
           <ThemeToggle />
+          <a href="/download/careerly-ai.apk" download="careerly-ai.apk">
+            <Button variant="outline" size="sm" className="border-[#A49B78] text-[#3B3028] dark:text-[#EDE5D8]">
+              <Download className="h-3.5 w-3.5 text-[#A49B78]" />
+              Download App
+            </Button>
+          </a>
           <Link to="/login">
             <Button variant="ghost" size="sm">
               Sign In
@@ -79,6 +85,12 @@ export function Navbar() {
             </a>
           ))}
           <div className="pt-2 flex flex-col gap-2">
+            <a href="/download/careerly-ai.apk" download="careerly-ai.apk" onClick={() => setMobileOpen(false)}>
+              <Button variant="outline" className="w-full border-[#A49B78]">
+                <Download className="h-4 w-4 text-[#A49B78]" />
+                Download App (Android APK)
+              </Button>
+            </a>
             <Link to="/login" onClick={() => setMobileOpen(false)}>
               <Button variant="outline" className="w-full">
                 Sign In

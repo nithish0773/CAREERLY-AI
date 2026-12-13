@@ -8,12 +8,14 @@ import {
   Building2,
   CheckCircle2,
   Compass,
+  Download,
   FileSearch,
   FileText,
   FolderGit2,
   Layers,
   MessageSquareCode,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Target,
   TrendingUp,
@@ -480,6 +482,72 @@ export function LandingPage() {
                 </Card>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* DOWNLOAD ANDROID APP SECTION */}
+        <section id="download-app" className="py-16 border-t border-[#DFD5C5] dark:border-white/10">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Card glow className="p-6 sm:p-10 bg-white dark:bg-[#2E2620]">
+              <div className="grid gap-8 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-7 space-y-4">
+                  <Badge variant="purple" className="inline-flex items-center gap-1.5">
+                    <Smartphone className="h-3.5 w-3.5" />
+                    Android APK · Direct Download
+                  </Badge>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#3B3028] dark:text-[#EDE5D8]">
+                    Download CAREERLY-AI App
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#6E6256] dark:text-[#D3C8B8] leading-relaxed">
+                    Take your personalized 5-week roadmap, AI Resume Scanner, skill tracking, and
+                    mock interview preparation anywhere on Android.
+                  </p>
+                  <div className="pt-2 flex flex-wrap items-center gap-4">
+                    <a href="/download/careerly-ai.apk" download="careerly-ai.apk">
+                      <Button size="lg">
+                        <Download className="h-4 w-4" />
+                        Download Android APK
+                      </Button>
+                    </a>
+                    <span className="text-xs font-mono text-[#6E6256] dark:text-[#A49B78]">
+                      careerly-ai.apk · 23.2 MB
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 rounded-2xl border border-[#DFD5C5] dark:border-white/10 bg-[#F7F3EC] dark:bg-[#231D18] p-5 space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#A49B78]">
+                    Android APK Installation Steps
+                  </p>
+                  <ol className="space-y-2.5 text-sm text-[#3B3028] dark:text-[#EDE5D8]">
+                    <li className="flex items-start gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3B3028] text-[11px] font-bold text-[#EDE5D8]">
+                        1
+                      </span>
+                      <span>Download the APK.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3B3028] text-[11px] font-bold text-[#EDE5D8]">
+                        2
+                      </span>
+                      <span>Open the downloaded file.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3B3028] text-[11px] font-bold text-[#EDE5D8]">
+                        3
+                      </span>
+                      <span>Allow installation if Android asks.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3B3028] text-[11px] font-bold text-[#EDE5D8]">
+                        4
+                      </span>
+                      <span>Install CAREERLY-AI.</span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </Card>
           </div>
         </section>
 
